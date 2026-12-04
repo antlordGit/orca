@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { useAppStore } from '@/store'
 import { listEnabledAgentPromptShortcuts } from '../../../../shared/agent-prompt-shortcuts'
-import type { TuiAgent } from '../../../../shared/tui-agent'
+import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { Button } from '@/components/ui/button'
 import { translate } from '@/i18n/i18n'
-import { submitPromptToAgentPty } from '@/lib/agent-paste-draft'
-import type { PtyTransport } from './pty-transport-types'
+import { submitPromptToAgentPty } from '@/lib/agent-session/messaging/paste/agent-paste-draft'
+import type { PtyTransport } from './pty-transport/pty-transport-types'
 
 export function TerminalAgentPromptShortcuts({
   tabId,

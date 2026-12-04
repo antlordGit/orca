@@ -1,7 +1,10 @@
-import { makePaneKey } from '../../../../shared/stable-pane-id'
-import { toSshExecutionHostId } from '../../../../shared/execution-host'
-import type { Store } from '../../../persistence'
-import { ptyBindingIsRefused } from '../../../persistence/loading-store/pty-binding-refusals'
+import { makePaneKey } from '../../../../shared/workspace-layout/stable-pane-id'
+import { toSshExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import type { Store } from '../../../persistence/loading-store/store'
+import { ptyBindingIsRefused } from '../../../persistence/loading-store/terminal-bindings/pty-binding-refusals'
+import type { PtySpawnOutcome } from '../spawn/spawn-outcome'
+import type { PaneSpawnReservation } from './spawn-reservation'
+import type { ReplacedPaneOwner } from './replaced-pane-owner'
 
 export class PaneOwnerContentionError extends Error {
   constructor() {
@@ -13,7 +16,18 @@ export class PaneOwnerContentionError extends Error {
 export type AbsentPaneBinding = { ptyId: string; incarnationIds: readonly string[] }
 
 /** In-process authority of the enclosing operation; never sent over IPC/RPC or saved. */
-export type PaneSpawnOperation = { mustExist: boolean; absentOwner?: AbsentPaneBinding }
+export type PaneSpawnOperation = {
+  mustExist: boolean
+  absentOwner?: AbsentPaneBinding
+  /** The dead binding the fresh bind swaps out in one write (layout-owner build). */
+  replacedOwner?: ReplacedPaneOwner
+  acquisition?: {
+    key: string
+    reservation: PaneSpawnReservation
+    surfaceWithdrawn?: true
+    settle: (outcome: PtySpawnOutcome) => void
+  }
+}
 
 // A delayed window save can replay a proven-dead binding without creating a new owner.
 export function isAbsentBindingReplay(
@@ -36,6 +50,17 @@ export function excludeAbsentOwnerReplay<
     isAbsentBindingReplay(absent, owner.ptyId, owner.runtimeIncarnationId)
     ? null
     : owner
+}
+
+/** Moves the kept dead binding to the spawn that will swap it; the operation no longer owns it. */
+export function takeReplacedPaneOwner(
+  operation: PaneSpawnOperation | undefined
+): ReplacedPaneOwner | undefined {
+  const owner = operation?.replacedOwner
+  if (operation) {
+    delete operation.replacedOwner
+  }
+  return owner
 }
 
 export function assertPaneStillExists(

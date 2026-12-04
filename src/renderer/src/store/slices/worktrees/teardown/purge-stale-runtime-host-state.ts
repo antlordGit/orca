@@ -1,23 +1,25 @@
-import { beginEnclosingWorktreeRemoval } from '@/store/active-worktree-deselection-intent'
-import type { WorktreePurgeTarget, WorktreeSlice } from '../../worktree-helpers'
+import { beginEnclosingWorktreeRemoval } from '@/store/workspaces/selection/active-worktree-deselection-intent'
+import type { WorktreePurgeTarget } from './worktree-purge-target'
+import type { WorktreeSlice } from '../worktree-slice-contract'
 import type { WorktreeSliceGet, WorktreeSliceSet } from '../listing/worktree-slice-types'
-import type { ProjectHostSetup } from '../../../../../../shared/project-types'
-import type { Repo } from '../../../../../../shared/repo-types'
+import type { ProjectHostSetup } from '../../../../../../shared/project/project-types'
+import type { Repo } from '../../../../../../shared/repository/repo-types'
 import type { DetectedWorktreeListResult } from '../../../../../../shared/worktree/types'
-import type { ExecutionHostId } from '../../../../../../shared/execution-host'
+import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import {
   getRepoExecutionHostId,
   toRuntimeExecutionHostId
-} from '../../../../../../shared/execution-host'
-import { getRepoIdFromWorktreeId } from '../../worktree-helpers'
-import { parseWorkspaceKey } from '../../../../../../shared/workspace-scope'
+} from '../../../../../../shared/execution-host/execution-host'
+import { getRepoIdFromWorktreeId } from '../../../../../../shared/worktree/id'
+import { parseWorkspaceKey } from '../../../../../../shared/workspace/identity/workspace-scope'
 import {
   dropRuntimeHostedCatalogRows,
-  dropWorktreeRowsForRemovedRuntimeEnvironments,
   isRemovedRuntimeHostId
-} from '../../stale-runtime-host-rows'
-import { buildFullWorktreePurgeState } from './worktree-purge-state'
-import { removeWorktreeVisitEntriesForTargets } from '@/lib/worktree-visit-recency'
+} from '../../../host-catalog/removed-runtime-host-rows'
+import { pruneRemovedRuntimeHostMetadata } from './removed-runtime-host-metadata'
+import { dropWorktreeRowsForRemovedRuntimeEnvironments } from './stale-runtime-worktree-rows'
+import { buildFullWorktreePurgeState, retireRemovedHostStamps } from './worktree-purge-state'
+import { removeWorktreeVisitEntriesForTargets } from '@/lib/workspace/activation/worktree-visit-recency'
 import { settleAttentionRemovedBy } from '../../workspace-attention/attention-removal-follow-up'
 import { flushRetiredHostEdits } from './removed-workspace-unsaved-files'
 
@@ -38,7 +40,7 @@ export function createPurgeStaleRuntimeHostState(
       set,
       get,
       () =>
-        set((s) => {
+        get().updateAgentStatusState((s, changedPaneKeys) => {
           const repoIdsWithRemovedOwners = new Set<string>()
           const survivingRepoIds = new Set<string>()
           const repoIdsWithSurvivingOwners = new Set<string>()
@@ -143,9 +145,7 @@ export function createPurgeStaleRuntimeHostState(
             repoIdsWithoutSurvivingOwners.delete(repoId)
           }
 
-          // Preserve host ownership for recency teardown. The other bulk maps are
-          // keyed by raw worktree id, but a host-qualified visit must not be
-          // removed when an id twin survives on another host.
+          // Preserve host-qualified visit recency for surviving twins even though other bulk maps use bare IDs.
           const addRemovedWorktreeTarget = (
             worktreeId: string,
             hostId: ExecutionHostId | undefined
@@ -217,7 +217,9 @@ export function createPurgeStaleRuntimeHostState(
           })
           // Why full: survivor ids were dropped above unless the session partition proves the bare-id state is the removed host's.
           const purgeState =
-            purgeTargets.length > 0 ? buildFullWorktreePurgeState(s, purgeTargets) : {}
+            purgeTargets.length > 0
+              ? buildFullWorktreePurgeState(s, purgeTargets, changedPaneKeys)
+              : {}
           const visitPurgeTargets = [
             ...removedWorktreeTargets,
             ...purgeTargets.filter(
@@ -234,24 +236,7 @@ export function createPurgeStaleRuntimeHostState(
 
           const restoredSessionOwnersChanged =
             survivingRestoredSessionOwners !== s.restoredRuntimeHostIdByWorkspaceSessionKey
-          let survivingVisibilityDefaults = s.worktreeVisibilityDefaultsByHost
-          for (const environmentId of removed) {
-            const hostId = toRuntimeExecutionHostId(environmentId)
-            if (hostId in survivingVisibilityDefaults) {
-              if (survivingVisibilityDefaults === s.worktreeVisibilityDefaultsByHost) {
-                survivingVisibilityDefaults = { ...survivingVisibilityDefaults }
-              }
-              delete survivingVisibilityDefaults[hostId]
-            }
-          }
-          const visibilityDefaultsChanged =
-            survivingVisibilityDefaults !== s.worktreeVisibilityDefaultsByHost
-          const visibilitySupportChanged = removed.has(
-            s.worktreeVisibilityDefaultsSupportedRuntimeEnvironmentId ?? ''
-          )
-          const visibilitySourceSupportChanged = removed.has(
-            s.worktreeVisibilitySourceDefaultsSupportedRuntimeEnvironmentId ?? ''
-          )
+          const hostMetadataPatch = pruneRemovedRuntimeHostMetadata(s, removed)
           if (
             !reposChanged &&
             !setupsChanged &&
@@ -259,9 +244,7 @@ export function createPurgeStaleRuntimeHostState(
             !worktreesChanged &&
             !detectedChanged &&
             !restoredSessionOwnersChanged &&
-            !visibilityDefaultsChanged &&
-            !visibilitySupportChanged &&
-            !visibilitySourceSupportChanged &&
+            !hostMetadataPatch &&
             removedWorktreeIds.size === 0
           ) {
             return s
@@ -276,9 +259,10 @@ export function createPurgeStaleRuntimeHostState(
               )
             : s.detectedWorktreesByRepo
 
-          const rowsChanged = worktreesChanged || detectedChanged
           return {
             ...purgeState,
+            ...retireRemovedHostStamps(s, removedWorktreeTargets, folderWorkspaces),
+            ...hostMetadataPatch,
             ...(reposChanged ? { repos: survivingRepos } : {}),
             ...(setupsChanged ? { projectHostSetups: survivingSetups } : {}),
             ...(groupsChanged ? { projectGroups, folderWorkspaces } : {}),
@@ -287,16 +271,7 @@ export function createPurgeStaleRuntimeHostState(
             ...(restoredSessionOwnersChanged
               ? { restoredRuntimeHostIdByWorkspaceSessionKey: survivingRestoredSessionOwners }
               : {}),
-            ...(visibilityDefaultsChanged
-              ? { worktreeVisibilityDefaultsByHost: survivingVisibilityDefaults }
-              : {}),
-            ...(visibilitySupportChanged
-              ? { worktreeVisibilityDefaultsSupportedRuntimeEnvironmentId: null }
-              : {}),
-            ...(visibilitySourceSupportChanged
-              ? { worktreeVisibilitySourceDefaultsSupportedRuntimeEnvironmentId: null }
-              : {}),
-            ...(rowsChanged ? { sortEpoch: s.sortEpoch + 1 } : {}),
+            ...(worktreesChanged || detectedChanged ? { sortEpoch: s.sortEpoch + 1 } : {}),
             // Why: mirror validateRepoScopedUi so a filtered/active sidebar can't reference a purged repo id.
             ...(reposChanged
               ? {

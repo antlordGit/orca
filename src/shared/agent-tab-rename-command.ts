@@ -1,4 +1,9 @@
-import type { TerminalAgent } from './terminal-agent'
+import type { TerminalAgent } from './agent-status/identity/terminal-agent'
+
+/** Whether renaming a tab sends a command to the running agent. */
+export type AgentTabRenameSettings = {
+  agentTabRenameSendsSlashCommand: boolean
+}
 
 /** CodeArts names the stored session directly, since its TUI has no `/rename` slash command. */
 const CODEARTS_RENAME_BIN = '~/.codeartsdoer/bin/cs-rename'
@@ -17,9 +22,14 @@ export function buildAgentTabRenameCommand(
     return null
   }
   if (agent === 'codearts') {
-    return `${CODEARTS_RENAME_BIN} ${quotePosixArg(trimmed)}`
+    return `!${CODEARTS_RENAME_BIN} --restart ${quotePosixArg(trimmed)}`
   }
   return agent ? `/rename ${trimmed}` : null
+}
+
+/** Restart CodeArts on the same session so its TUI reloads the renamed title. */
+export function buildAgentTabRestartCommands(agent: TerminalAgent | undefined): readonly string[] {
+  return agent === 'codearts' ? [`${CODEARTS_RENAME_BIN} --resume`] : []
 }
 
 // Why: the title fills the rest of the line, so line breaks would submit half of it early.

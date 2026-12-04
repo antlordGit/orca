@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { LOCAL_EXECUTION_HOST_ID, type ExecutionHostId } from '../execution-host'
-import type { WorkspaceSessionState } from '../workspace-session-state-types'
-import { loadWorkspaceLayout } from './workspace-layout-load'
-import { checkWorkspaceLayoutModelRules } from './workspace-layout-model-rules'
-import { checkWorkspaceLayoutRules } from './workspace-layout-rules'
-import { saveWorkspaceLayout } from './workspace-layout-save'
-import { editorFileKey } from './workspace-layout-editor-tab-file'
+import { LOCAL_EXECUTION_HOST_ID, type ExecutionHostId } from '../execution-host/execution-host'
+import type { WorkspaceSessionState } from '../workspace-session/workspace-session-state-types'
+import { loadWorkspaceLayout } from './persistence/workspace-layout-load'
+import { checkWorkspaceLayoutModelRules } from './invariants/workspace-layout-model-rules'
+import { checkWorkspaceLayoutRules } from './invariants/workspace-layout-rules'
+import { saveWorkspaceLayout } from './persistence/workspace-layout-save'
+import { editorFileKey } from './editor-tabs/workspace-layout-editor-tab-file'
 import {
   localDesktopSession,
   WORKSPACE_LAYOUT_PROFILES
-} from './workspace-layout-profile.test-fixture'
-import { leaf } from './workspace-layout-session.test-fixture'
+} from './persistence/workspace-layout-profile.test-fixture'
+import { leaf } from './persistence/workspace-layout-session.test-fixture'
 
 /** What reaches disk: the profile documents are JSON, so an undefined field is a missing one. */
 const onDisk = (session: WorkspaceSessionState): unknown => JSON.parse(JSON.stringify(session))

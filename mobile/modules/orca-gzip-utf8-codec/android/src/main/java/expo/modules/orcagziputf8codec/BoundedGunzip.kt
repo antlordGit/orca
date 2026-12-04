@@ -13,29 +13,39 @@ private const val FLAG_COMMENT = 0x10
 private const val FLAG_RESERVED = 0xe0
 private const val TRAILER_LENGTH = 8
 
-/**
- * Inflates exactly one gzip member, as zlib's gzip mode does on iOS: the header, CRC32 and ISIZE
- * are checked, and any byte after the member (trailing data or a second member) is refused.
- *
- * Never produces more than [outputLimit] bytes. A body that reaches the limit comes back at the
- * limit with the rest of the stream unread: the caller sets the limit one past anything it accepts.
- */
+/** Validate exactly one gzip member (header, CRC32, ISIZE), rejecting trailing bytes/extra members.
+ * Stops at outputLimit with the stream unread; callers pass one byte beyond their accepted limit. */
 fun gunzipBounded(input: ByteArray, outputLimit: Int): ByteArray {
   if (outputLimit < 0) {
     throw BoundedGunzipException("negative output limit")
   }
   val bodyStart = gzipBodyStart(input)
-  val output = ByteArray(outputLimit)
+  // Callers pass exactLength + 1 to detect overflow; size the buffer to exactLength so normal frames return zero-copy.
+  val expectedLimit = if (outputLimit > 0) outputLimit - 1 else 0
+  val output = ByteArray(expectedLimit)
+  val overflowProbe = ByteArray(1)
   val inflater = Inflater(true)
   try {
     inflater.setInput(input, bodyStart, input.size - bodyStart)
     var produced = 0
     while (!inflater.finished()) {
-      if (produced == outputLimit) {
-        return output
-      }
       val count = try {
-        inflater.inflate(output, produced, outputLimit - produced)
+        if (produced < expectedLimit) {
+          inflater.inflate(output, produced, expectedLimit - produced)
+        } else {
+          val extra = inflater.inflate(overflowProbe, 0, 1)
+          if (extra > 0) {
+            if (outputLimit == 0) {
+              return ByteArray(0)
+            }
+            // Exceeded expectedLimit: return a buffer of length outputLimit to signal overflow to caller.
+            return ByteArray(outputLimit).also {
+              System.arraycopy(output, 0, it, 0, produced)
+              it[produced] = overflowProbe[0]
+            }
+          }
+          0
+        }
       } catch (error: DataFormatException) {
         throw BoundedGunzipException(error.message ?: "invalid deflate data")
       }
@@ -58,7 +68,7 @@ fun gunzipBounded(input: ByteArray, outputLimit: Int): ByteArray {
     if (readUint32(input, trailerStart + 4) != produced.toLong()) {
       throw BoundedGunzipException("gzip length mismatch")
     }
-    return if (produced == outputLimit) output else output.copyOf(produced)
+    return if (produced == expectedLimit) output else output.copyOf(produced)
   } finally {
     inflater.end()
   }

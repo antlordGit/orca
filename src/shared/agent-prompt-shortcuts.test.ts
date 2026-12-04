@@ -35,11 +35,11 @@ describe('normalizeAgentPromptShortcuts', () => {
       claude: [shortcut()],
       codex: 'not-a-list',
       'not-an-agent': [shortcut()],
-      gemini: [shortcut({ name: ' ' }), shortcut({ id: 'gemini-1' })]
+      amp: [shortcut({ name: ' ' }), shortcut({ id: 'amp-1' })]
     })
 
-    expect(Object.keys(normalized)).toEqual(['claude', 'gemini'])
-    expect(normalized.gemini?.map((entry) => entry.id)).toEqual(['gemini-1'])
+    expect(Object.keys(normalized)).toEqual(['claude', 'amp'])
+    expect(normalized.amp?.map((entry) => entry.id)).toEqual(['amp-1'])
   })
 
   it('trims names, trims trailing content whitespace, and preserves enabled false', () => {

@@ -1,37 +1,39 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it } from 'vitest'
 import { runBundledRipgrepTextSearch } from './bundled-ripgrep-text-search'
 
-it('runs the bundled binary, bounds results and releases process ownership once', async () => {
-  const rootPath = await mkdtemp(join(tmpdir(), 'orca-text-search-'))
-  const resultRootPath = join(rootPath, 'lexical-root')
-  const release = vi.fn()
-  try {
-    await writeFile(join(rootPath, 'example.txt'), 'é needle\r\n'.repeat(100))
-    const result = await runBundledRipgrepTextSearch({
-      rootPath,
-      resultRootPath,
-      options: { rootPath: resultRootPath, query: 'needle', maxResults: 2 },
-      onSpawn: () => release
-    })
-    expect(result).toMatchObject({
-      totalMatches: 2,
-      truncated: true,
-      files: [
-        {
-          filePath: join(resultRootPath, 'example.txt'),
-          relativePath: 'example.txt',
-          matches: [
-            { line: 1, column: 3 },
-            { line: 2, column: 3 }
-          ]
-        }
-      ]
-    })
-    expect(release).toHaveBeenCalledOnce()
-  } finally {
-    await rm(rootPath, { recursive: true, force: true })
-  }
+let root: string
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'orca-search-crlf-'))
+  writeFileSync(join(root, 'unix.txt'), 'a = 1;\nb = 2;\n')
+  writeFileSync(join(root, 'win.txt'), 'a = 1;\r\nb = 2;\r\n')
+})
+
+afterEach(() => rmSync(root, { recursive: true }))
+
+async function matchesByFile(query: string): Promise<unknown[]> {
+  const result = await runBundledRipgrepTextSearch({
+    options: { query, rootPath: root, useRegex: true },
+    rootPath: root,
+    resultRootPath: root,
+    onSpawn: () => () => undefined
+  })
+  return result.files.map(({ relativePath, matches }) => [
+    relativePath,
+    matches.map(({ line, column, matchLength }) => [line, column, matchLength])
+  ])
+}
+
+it('matches $ before CRLF without rejecting \\r or losing \\z on LF files', async () => {
+  expect(await matchesByFile('1;$')).toEqual([
+    ['unix.txt', [[1, 5, 2]]],
+    ['win.txt', [[1, 5, 2]]]
+  ])
+  expect(await matchesByFile('1;\\r$')).toEqual([['win.txt', [[1, 5, 3]]]])
+  expect(await matchesByFile('1;\\U0000000D$')).toEqual([['win.txt', [[1, 5, 3]]]])
+  expect(await matchesByFile('1;\\z|none$')).toEqual([['unix.txt', [[1, 5, 2]]]])
+  expect(await matchesByFile('(?x)( ?-m)1;$')).toEqual([['unix.txt', [[1, 5, 2]]]])
 })

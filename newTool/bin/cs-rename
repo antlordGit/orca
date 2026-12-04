@@ -1,0 +1,161 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DB="${CODEARTS_DB:-$HOME/.codeartsdoer/cli-data/opencode.db}"
+LOG_DIR="$HOME/.codeartsdoer/cli-data/log"
+LIST_MODE=0
+LIST_N=10
+SESSION_ID=""
+TARGET_DIR="$PWD"
+DRY_RUN=0
+TITLE=""
+RESTART=0
+RESUME_MODE=0
+
+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+sql() { sqlite3 -cmd '.timeout 5000' "$DB" "$@"; }
+escape() { printf '%s' "$1" | sed "s/'/''/g"; }
+pane_key() { printf '%s' "${ORCA_PANE_KEY:-${ORCA_AGENT_PANE:-}}"; }
+
+# 沿父进程链找到当前 pane 里启动的 codearts 进程(Orca 托管终端里 cs-rename 是它的子孙)。
+find_codearts_pid() {
+  local p="${1:-$PPID}" cmd
+  while [ -n "$p" ] && [ "$p" != 0 ] && [ "$p" != 1 ]; do
+    cmd="$(ps -o command= -p "$p" 2>/dev/null || true)"
+    case "$cmd" in *codeartsdoer/installers/bin/codearts*) printf '%s' "$p"; return 0 ;; esac
+    p="$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ' || true)"
+  done
+  return 1
+}
+
+# kernel 日志按 "<时间>-<pid>-<n>.log" 命名, 每个进程对当前主会话写入一条 variant changed。
+session_from_codearts_log() {
+  local pid="$1" f id
+  [ -n "$pid" ] || return 1
+  for f in $(ls -t "$LOG_DIR"/kernel-codeartsdoer-*-"$pid"-*.log 2>/dev/null || true); do
+    id="$(awk '
+      match($0, /service=[A-Za-z-]+/) && substr($0, RSTART, RLENGTH) == "service=default" &&
+      match($0, /sessionID: (ses_[A-Za-z0-9]+)/) { print substr($0, RSTART + 11, RLENGTH - 11) }
+    ' "$f" | tail -1)"
+    if [ -n "$id" ]; then printf '%s' "$id"; return 0; fi
+  done
+  return 1
+}
+
+# 祖先链上有 codearts 进程就用它自己的会话, 避免同名目录多会话时误改"最近更新的那个"。
+pane_session_id() {
+  local pid
+  pid="$(find_codearts_pid)" || return 1
+  session_from_codearts_log "$pid"
+}
+
+# 每个 pane 一份恢复信息(第一行 codearts 可执行路径, 第二行会话 id), 由改名时写、重进时读。
+resume_file() {
+  printf '%s/.codeartsdoer/cli-data/cs-rename-resume-%s' "$HOME" "$(pane_key)"
+}
+
+check_schema() {
+  local t c
+  t="$(sql "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='session';" 2>/dev/null || true)"
+  [ "$t" = "1" ] || die "无法读取 session 表(数据库不可读或存储结构已变更, 升级后请更新本脚本)"
+  c="$(sql "PRAGMA table_info(session);" 2>/dev/null | awk -F'|' '$2=="title"{n++} END{print n+0}')"
+  [ "$c" -ge 1 ] || die "session 表里没有 title 列, 存储结构可能已变更(升级后请更新本脚本)"
+}
+
+usage() {
+  cat <<'EOF'
+用法:
+  cs-rename "新标题"                 改当前 codearts 会话(定位不到时按目录最近使用)
+  cs-rename --session <id> "新标题"   改指定会话标题
+  cs-rename --restart "新标题"        改名并记下恢复信息, 供 --resume 用
+  cs-rename --resume                 在登录 shell 里按恢复信息重进本 pane 的会话
+  cs-rename --list [n]               列出最近 n 个会话(默认 10)
+  cs-rename --show [--session <id>]  只显示将改名的会话, 不写入
+选项:
+  --db <路径>   指定数据库, 默认 ~/.codeartsdoer/cli-data/opencode.db
+  --dir <目录>  定位会话用的工作目录, 默认当前目录
+环境变量: CODEARTS_DB / CODEARTS_DATA_DIR / ORCA_PANE_KEY
+EOF
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help) usage; exit 0 ;;
+    --list)
+      LIST_MODE=1; shift
+      case "${1:-}" in
+        ''|--|--*|[!0-9]*) : ;;
+        *) LIST_N="$1"; shift ;;
+      esac
+      ;;
+    --session) SESSION_ID="${2:-}"; shift 2 ;;
+    --db) DB="${2:-}"; shift 2 ;;
+    --dir) TARGET_DIR="${2:-}"; shift 2 ;;
+    --show) DRY_RUN=1; shift ;;
+    --restart) RESTART=1; shift ;;
+    --resume) RESUME_MODE=1; shift ;;
+    --) shift; TITLE="${1:-}"; break ;;
+    -*) die "未知参数: $1" ;;
+    *) TITLE="$1"; shift ;;
+  esac
+done
+
+# 重进走登录 shell: 不改数据库, 只按改名时写下的信息启动 codearts, 因此登录 shell 得以保留。
+if [ "$RESUME_MODE" = 1 ]; then
+  [ -n "$(pane_key)" ] || die "--resume 需要 ORCA_PANE_KEY 环境变量"
+  F="$(resume_file)"
+  [ -f "$F" ] || die "未找到恢复信息: $F"
+  BIN="$(sed -n 1p "$F")"
+  ID="$(sed -n 2p "$F")"
+  rm -f "$F"
+  [ -n "$ID" ] || die "恢复信息不完整: $F"
+  [ -x "$BIN" ] || BIN="codearts"
+  exec "$BIN" -s "$ID"
+fi
+
+[ -n "${CODEARTS_DATA_DIR:-}" ] && DB="${CODEARTS_DATA_DIR}/opencode.db"
+[ -f "$DB" ] || die "数据库不存在: $DB"
+check_schema
+
+if [ "$LIST_MODE" = 1 ]; then
+  sql -column -header "SELECT id, substr(title,1,40) AS title, datetime(time_updated/1000,'unixepoch','localtime') AS updated, directory FROM session WHERE parent_id IS NULL ORDER BY time_updated DESC LIMIT ${LIST_N};"
+  exit 0
+fi
+
+[ -n "$TITLE" ] || [ -n "$SESSION_ID" ] || [ "$DRY_RUN" = 1 ] || { usage; exit 1; }
+
+# 祖先链上有 codearts 进程就用它自己的会话; Orca 标记存在却定位失败则报错, 不改错别的会话。
+if [ -z "$SESSION_ID" ]; then
+  SESSION_ID="$(pane_session_id || true)"
+  if [ -z "$SESSION_ID" ] && [ -n "$(pane_key)" ]; then
+    die "已识别 Orca pane 但未定位到其会话, 请用 --session <id> 指定"
+  fi
+fi
+
+if [ -z "$SESSION_ID" ]; then
+  D="$(escape "$TARGET_DIR")"
+  SESSION_ID="$(sql "SELECT id FROM session WHERE parent_id IS NULL AND (directory='$D' OR directory='$D/') ORDER BY time_updated DESC, id DESC LIMIT 1;")"
+  [ -n "$SESSION_ID" ] || die "未在 $TARGET_DIR 找到会话, 可用 --session <id> 指定"
+fi
+
+CUR="$(sql "SELECT title FROM session WHERE id='$(escape "$SESSION_ID")';")"
+[ -n "$CUR" ] || die "会话不存在: $SESSION_ID"
+
+if [ "$DRY_RUN" = 1 ] || [ -z "$TITLE" ]; then
+  printf '会话: %s\n当前标题: %s\n新标题: %s\n' "$SESSION_ID" "$CUR" "${TITLE:-<未指定>}"
+  exit 0
+fi
+
+sql "UPDATE session SET title='$(escape "$TITLE")' WHERE id='$(escape "$SESSION_ID")';"
+
+# 记下重进所需信息, 让 --resume 能在 codearts 退出后原地重启同一个会话。
+if [ "$RESTART" = 1 ] && [ -n "$(pane_key)" ]; then
+  BIN="$(ps -o command= -p "$(find_codearts_pid || true)" 2>/dev/null | awk '{print $1}' || true)"
+  [ -n "$BIN" ] && [ -x "$BIN" ] || BIN="codearts"
+  { printf '%s\n%s\n' "$BIN" "$SESSION_ID"; } > "$(resume_file)"
+fi
+
+sql "UPDATE session SET title='$(escape "$TITLE")' WHERE id='$(escape "$SESSION_ID")';"
+
+printf '已改名: %s\n  %s -> %s\n' "$SESSION_ID" "$CUR" "$TITLE"
+printf '提示: TUI 标题来自服务端缓存, 重启 codearts 后可见\n'

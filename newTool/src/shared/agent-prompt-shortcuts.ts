@@ -1,5 +1,5 @@
-import type { TuiAgent } from './tui-agent'
-import { isTuiAgent } from './tui-agent-config'
+import type { TuiAgent } from './agent-launch/catalog/tui-agent'
+import { isTuiAgent } from './agent-launch/catalog/tui-agent-config'
 
 /** A saved prompt the Native Chat composer can send to one agent in a single click. */
 export type AgentPromptShortcut = {
@@ -12,6 +12,12 @@ export type AgentPromptShortcut = {
 
 /** Per-agent shortcut lists; unknown agents and malformed entries are dropped on normalize. */
 export type AgentPromptShortcuts = Partial<Record<TuiAgent, AgentPromptShortcut[]>>
+
+/** The saved shortcut lists, as the global settings hold them. */
+export type AgentPromptShortcutSettings = {
+  /** Saved one-click prompts keyed by agent. */
+  agentPromptShortcuts?: AgentPromptShortcuts
+}
 
 export const MAX_AGENT_PROMPT_SHORTCUTS_PER_AGENT = 50
 export const MAX_AGENT_PROMPT_SHORTCUT_ID_LENGTH = 80
@@ -141,4 +147,14 @@ export function updateAgentPromptShortcutsForAgent(
     agent,
     normalizeAgentPromptShortcutList(shortcuts)
   )
+}
+
+/** Normalizes a settings write so a malformed shortcut map never reaches the store. */
+export function sanitizeAgentPromptShortcutUpdates(
+  sanitized: { agentPromptShortcuts?: AgentPromptShortcuts },
+  updates: { agentPromptShortcuts?: unknown }
+): void {
+  if ('agentPromptShortcuts' in updates) {
+    sanitized.agentPromptShortcuts = normalizeAgentPromptShortcuts(updates.agentPromptShortcuts)
+  }
 }

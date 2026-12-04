@@ -1,5 +1,5 @@
 import { translate } from '@/i18n/i18n'
-import { searchKeywords } from './settings-search-keywords'
+import { searchKeywords } from './search/settings-search-keywords'
 
 const AGENT_TAB_RENAME_SLASH_COMMAND_TITLE_KEY =
   'auto.components.settings.agent-tab-rename-slash-command-copy.title'
@@ -47,4 +47,16 @@ export function getAgentTabRenameSlashCommandSearchKeywords(): string[] {
       fallback: 'session name'
     }
   ])
+}
+
+export function getAgentTabRenameSlashCommandSearchEntry(): {
+  title: string
+  description: string
+  keywords: string[]
+} {
+  return {
+    title: getAgentTabRenameSlashCommandTitle(),
+    description: getAgentTabRenameSlashCommandDescription(),
+    keywords: getAgentTabRenameSlashCommandSearchKeywords()
+  }
 }

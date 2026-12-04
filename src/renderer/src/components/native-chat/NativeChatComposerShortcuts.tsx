@@ -9,7 +9,9 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { translate } from '@/i18n/i18n'
-import type { NativeChatPromptShortcut } from './native-chat-composer-types'
+import type { AgentPromptShortcut } from '../../../../shared/agent-prompt-shortcuts'
+
+export type NativeChatPromptShortcut = Pick<AgentPromptShortcut, 'id' | 'name' | 'content'>
 
 export type NativeChatComposerShortcutsProps = {
   /** Enabled, usable shortcuts for the agent this composer is talking to. */
