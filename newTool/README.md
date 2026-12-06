@@ -2,7 +2,7 @@
 
 本目录是当前分支相对 `upstream/main` 的自定义功能变更文件副本，保留原仓库相对路径；不含构建产物或 `node_modules`。文件内容与仓库中的对应文件一致，依赖的上游基础实现仍需结合原项目源码使用。
 
-当前基线：已合并 `upstream/main`（`6d34b16ff5`）。上游在这次合并中把智能体配置、状态与设置拆分成多个子目录，因此本副本中的路径与合并前不同：旧的扁平路径（如 `src/shared/tui-agent-config.ts`、`src/renderer/src/lib/agent-catalog.tsx`、`src/renderer/src/components/settings/AgentsPane.tsx`）已删除，取而代之的是拆分后的新路径。
+当前基线：已合并 `upstream/main`（`e78062c4015`）。上游在合并过程中把智能体配置、状态与设置拆分成多个子目录，因此本副本中的路径与更早的版本不同：旧的扁平路径（如 `src/shared/tui-agent-config.ts`、`src/renderer/src/lib/agent-catalog.tsx`、`src/renderer/src/components/settings/AgentsPane.tsx`）已删除，取而代之的是拆分后的新路径。
 
 ## 功能与来源
 
@@ -15,7 +15,8 @@
   - 上游已自带 `flag-prompt` 注入模式（`--prompt <文本>`），因此 CodeArts 直接用 `promptInjectionMode: 'flag-prompt'`，不再需要旧版的 `argvPromptFlag` 自定义字段。
 - 改标签标题联动智能体会话：`src/shared/agent-tab-rename-command.ts`、`src/renderer/src/lib/agent-tab-rename-command.ts`、`src/renderer/src/components/tab-bar/terminal-tabs/use-sortable-tab-rename.ts`、`src/renderer/src/components/settings/agents/AgentsPane.tsx`、`src/renderer/src/components/settings/agent-tab-rename-slash-command-copy.ts`、`src/renderer/src/components/settings/agents/agents-search.ts`、`src/shared/settings/default-global-settings.ts`、`src/shared/settings/global-settings-base.ts`、`src/shared/rpc-contract/client-ui/client-settings-params.ts`、`src/renderer/src/store/slices/settings/create-settings-slice.ts` 及相关测试。提交：`c7b7b0535`。上游把全局设置拆成 `src/shared/settings/`，两个新开关（`agentPromptShortcuts`、`agentTabRenameSendsSlashCommand`）按上游的“功能模块自带设置类型”惯例写在 `src/shared/agent-prompt-shortcuts.ts` 与 `src/shared/agent-tab-rename-command.ts`，再由 `global-settings-base.ts` 组装进 `GlobalSettings`。
 - CodeArts 会话改名脚本副本：`bin/cs-rename`，来源 `~/.codeartsdoer/bin/cs-rename`（逐字节一致，未随仓库提交改动）。改标题时 CodeArts 分支发送 `!~/.codeartsdoer/bin/cs-rename --restart '标题'`；脚本沿父进程链找到当前 pane 的 codearts 进程、从其 kernel 日志取出当前会话并直接改数据库，同时写下恢复信息，Orca 随后发 Ctrl+C 退出 TUI、确认回到 shell 后再发 `cs-rename --resume` 原地重进同一会话，**CodeArts 的 TUI 标题要重启后才会刷新**（`exit`/`/exit` 退不掉，只有 Ctrl+C 生效）。
-- 浮动快捷命令入口（未完成）：`src/renderer/src/components/tab-bar/quick-commands/TabBarQuickCommandsButton.tsx`、`TabBarQuickCommandsMenu.tsx` 已加上受控 `open` / `onOpenChange` 与 `floating` 开关，`src/renderer/src/components/floating-terminal/trigger/floating-terminal-trigger-position.ts` 已加 `FLOATING_QUICK_COMMANDS_TRIGGER_POSITION_STORAGE_KEY`，但目前还没有调用方把浮动快捷命令按钮接进界面，属于预留改动。
+- 浮动快捷命令入口（已由上游实现）：本分支原先在 `src/renderer/src/components/tab-bar/quick-commands/TabBarQuickCommandsButton.tsx`、`TabBarQuickCommandsMenu.tsx` 上预留的受控 `open` / `onOpenChange` 与 `floating` 开关，以及 `src/renderer/src/components/floating-terminal/trigger/floating-terminal-trigger-position.ts` 里的 `FLOATING_QUICK_COMMANDS_TRIGGER_POSITION_STORAGE_KEY`，上游现已自行实现等价能力，合并后本分支与上游一致，无需再单独维护。
+- 门禁脚本（仅本 fork 的本地偏离）：`config/scripts/preflight/changed-checks/check-changed-code-quality.mjs` 把 `newTool/` 加入 `ROOT_CODE_QUALITY_IGNORED_PREFIXES`，避免本副本目录里的源码被重复扫描；这是上游没有的本地改动，不属于自定义功能本身。
 
 这份副本包含上述提交实际变更的文件，不是可独立构建的完整应用；未修改仓库原有源码。
 
