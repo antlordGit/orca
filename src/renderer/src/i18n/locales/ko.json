@@ -1937,10 +1937,7 @@
           "localBaseRefUnshallowFailedDescription": "대신 이 저장소의 터미널에서 {{value0}}을(를) 실행하세요.",
           "localBaseRefRefreshTurnedOff": "Orca가 더 이상 로컬 {{value0}}을(를) 업데이트하지 않습니다",
           "localBaseRefRefreshTurnedOffDescription": "설정 › {{value0}}에서 다시 켤 수 있습니다.",
-          "localBaseRefRefreshTurnOffFailed": "{{value0}}을(를) 끌 수 없습니다",
-          "78e08cd877": "Git이 \"{{value0}}\" 브랜치를 안전하게 삭제할 수 없어 Orca가 로컬 커밋 손실을 방지하기 위해 유지했습니다.",
-          "3b57982bf6": "\"{{value1}}\" 워크스페이스를 삭제한 후 Git이 \"{{value0}}\" 브랜치를 안전하게 삭제할 수 없어 Orca가 로컬 커밋 손실을 방지하기 위해 유지했습니다.",
-          "81f13f48d2": "\"{{value1}}\" 워크트리를 삭제한 후 Git이 \"{{value0}}\" 브랜치를 안전하게 삭제할 수 없어 Orca가 로컬 커밋 손실을 방지하기 위해 유지했습니다."
+          "localBaseRefRefreshTurnOffFailed": "{{value0}}을(를) 끌 수 없습니다"
         },
         "repos": {
           "2975400634": "이 런타임에서 Git이 아닌 폴더를 열려면 Orca 서버를 업데이트하세요.",
@@ -9557,19 +9554,7 @@
           "38df44846b": "기본 워크트리 기준 참조",
           "077dc18a4a": "전역 설정 사용",
           "5ff7788414": "워크트리 위치",
-          "e856e61455": "프로젝트 아이콘",
-          "removeProjectKeepCheckouts": "Orca에서 이 프로젝트를 제거합니다. 자체 설정이 있는 체크아웃은 유지됩니다.",
-          "availableHostsDescription": "이 프로젝트가 설정된 호스트입니다.",
-          "availableHostsHelp": "프로젝트 경로와 워크트리 설정은 호스트별로 다릅니다. 워크스페이스를 만들 때 준비된 설정 중 하나를 대상으로 지정할 수 있습니다.",
-          "viewingHost": "보고 있는 호스트",
-          "currentSetup": "현재",
-          "setupPathPending": "경로 대기 중",
-          "openSetup": "열기",
-          "hostAvailability": "호스트 사용 가능 여부",
-          "hostAvailabilityHelp": "같은 프로젝트를 연결된 다른 호스트에도 추가합니다.",
-          "addToAnotherHost": "다른 호스트에 추가",
-          "hostWorkspaceWindowClosedHelp": "서버에 연결할 수 있지만 Orca 창이 닫혀 있습니다. 이 설정을 사용하려면 {{value0}}에서 Orca를 여세요.",
-          "82733ff808": "사용 가능한 호스트"
+          "e856e61455": "프로젝트 아이콘"
         },
         "RepositorySourceControlAiActionRows": {
           "548a6e1281": "명령 템플릿",
@@ -10066,9 +10051,7 @@
           "d9c0df9673": "줄 높이",
           "bb4ac88514": "글꼴 두께",
           "5ae74b7796": "터미널 타이포그래피",
-          "a157b95a08": "글꼴 패밀리",
-          "a14a427ae4": "창 구분선의 두께입니다.",
-          "835aad4f9d": "구분선 두께"
+          "a157b95a08": "글꼴 패밀리"
         },
         "TerminalFontSizeSetting": {
           "9b5252c85a": "px",
@@ -10180,9 +10163,7 @@
         },
         "TerminalSettingsPreview": {
           "a63953a48a": "{{value0}} 테마 미리보기",
-          "2c248fcc27": "테마 미리보기",
-          "f8931d407d": "미리보기에 창 구분선 표시",
-          "50419052fe": "창 구분선"
+          "2c248fcc27": "테마 미리보기"
         },
         "TerminalThemeSections": {
           "d56af60e6f": "Orca가 라이트 모드일 때 사용되는 테마를 선택합니다.",
@@ -10201,12 +10182,7 @@
           "2318e07c68": "테마 모드",
           "3d91303d0d": "라이트 테마",
           "44a006ab99": "어두운 테마",
-          "match_dark_mode_theme_description": "라이트 모드에서 다크 터미널 테마를 공유합니다.",
-          "5e0c24b5c8": "라이트 모드에서 창 사이의 분할 구분선을 제어합니다.",
-          "cbe56a0f79": "어두운 모드에서 창 사이의 분할 구분선을 제어합니다.",
-          "match_dark_mode_description": "라이트 모드에서 다크 터미널 테마와 구분선 색상을 공유합니다.",
-          "43afde3df7": "라이트 디바이더 색상",
-          "3a05b51211": "다크 디바이더 색상"
+          "match_dark_mode_theme_description": "라이트 모드에서 다크 터미널 테마를 공유합니다."
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI 마젠타색",
@@ -12078,15 +12054,7 @@
             "e4d3288a81": "라이트 테마",
             "3fdccf0277": "수직 패딩",
             "651c993c32": "글꼴 패밀리",
-            "64f6b4fdf6": "마우스를 따라 포커스 이동",
-            "781f49d942": "분할기",
-            "77d9f9cd55": "라이트 모드에서 창 사이의 분할 구분선을 제어합니다.",
-            "9c32726f47": "어두운 모드에서 창 사이의 분할 구분선을 제어합니다.",
-            "f637a7dee9": "두께",
-            "e58d4040d0": "창 구분선의 두께입니다.",
-            "9ae234eae2": "구분선 두께",
-            "88f3d1cec0": "다크 모드 구분선 색상",
-            "18a9f63aff": "라이트 모드 구분선 색상"
+            "64f6b4fdf6": "마우스를 따라 포커스 이동"
           },
           "windows": {
             "search": {
@@ -14577,8 +14545,7 @@
             "741ff8a0d2": "{{value0}} 푸시 및 생성"
           },
           "FileExplorer": {
-            "79b1537dd3": "파일을 찾아보려면 워크스페이스를 선택하세요.",
-            "2f4483d6c4": "이 필터와 일치하는 파일이 없습니다"
+            "79b1537dd3": "파일을 찾아보려면 워크스페이스를 선택하세요."
           },
           "FileExplorerBackgroundMenu": {
             "3b5e2dcb8d": "새 폴더",
@@ -14621,8 +14588,7 @@
             "31b4c3195d": "추가 탐색기 작업",
             "d95e30fe28": "탐색기 새로고침",
             "6026b16950": "모두 축소",
-            "openInApp": "{{app}}에서 열기",
-            "c1f3f3ec70": "파일 내용 검색"
+            "openInApp": "{{app}}에서 열기"
           },
           "FileExplorerTreeStatus": {
             "ce03835e1f": "이 워크스페이스에는 파일이 없습니다.",
@@ -16090,27 +16056,9 @@
             "workspaceHostUnresolved": "워크스페이스 호스트를 확인할 수 없습니다. 워크스페이스를 새로고침한 후 다시 시도하세요.",
             "branchDiscoveryFailed": "브랜치를 감지하지 못했습니다."
           },
-          "Search": {
-            "1abfb25a66": "파일에서 검색하려면 입력하세요.",
-            "d56d140747": "검색하려면 Enter를 누르세요.",
-            "98c8435e36": "검색할 워크스페이스를 선택하세요",
-            "dcc294f28d": "(결과가 잘림)",
-            "resultsInFiles": "{{files}}에서 {{results}}",
-            "resultCount_one": "결과 {{count}}개",
-            "resultCount_other": "결과 {{count}}개",
-            "fileCount_one": "파일 {{count}}개",
-            "fileCount_other": "파일 {{count}}개"
-          },
-          "FileExplorerNameFilter": {
-            "26fb73c6e3": "파일 찾기",
-            "4d5a6b2a49": "파일 필터 지우기",
-            "7a9fb1e6aa": "내용"
-          },
-          "FileExplorerViewSwitch": {
-            "c4e9a2b713": "이름",
-            "b3c8f1a902": "이름으로 파일 필터링",
-            "f8a2c4d1e0": "탐색기 검색 모드"
-          }
+          "Search": {},
+          "FileExplorerNameFilter": {},
+          "FileExplorerViewSwitch": {}
         }
       },
       "repo": {
@@ -16300,8 +16248,7 @@
           "16a9f0446a": "가져올 Ghostty 설정이 없습니다.",
           "ad19e5c916": "가져오는 중…",
           "906c4373fe": "설정",
-          "moreTerminalOptions": "글꼴, 커서, 팔레트 등 더 많은 터미널 옵션은 <settings>설정 → 터미널</settings>에서 확인하세요",
-          "8ca01945f2": "구분선"
+          "moreTerminalOptions": "글꼴, 커서, 팔레트 등 더 많은 터미널 옵션은 <settings>설정 → 터미널</settings>에서 확인하세요"
         },
         "use": {
           "onboarding": {
@@ -22318,8 +22265,7 @@
         "allow": "허용",
         "notNow": "나중에",
         "serverTitle": "{{server}}의 에이전트가 여기 있는 봇에게 메시지를 보내도록 허용할까요?",
-        "serverTitlePills": "<server>{{server}}</server>의 에이전트가 여기 있는 봇에게 메시지를 보내도록 허용할까요?",
-        "titlePills": "메시지 요청: <from>{{from}}</from> → 이 컴퓨터의 <to>{{to}}</to>"
+        "serverTitlePills": "<server>{{server}}</server>의 에이전트가 여기 있는 봇에게 메시지를 보내도록 허용할까요?"
       },
       "clientAsk": {
         "declined": "거절됨",
@@ -25487,10 +25433,7 @@
       "scopeExplanation": "폴더 선택은 표시 범위만 바꾸며 체크아웃된 파일은 바꾸지 않습니다. 저장소 루트에는 루트와 상위 폴더에 체크아웃된 파일도 표시됩니다.",
       "folderLoadError": "이 폴더를 불러오지 못했습니다:",
       "emptyFolder": "이 폴더에 파일이 없습니다",
-      "combinedSearchExplanation": "디스크에 있는 파일을 검색합니다.",
-      "searchScope": "검색 범위: 워크스페이스 파일",
-      "searchExplanation": "이름 검색은 현재 보고 있는 폴더를 필터링합니다. 내용 검색은 전체 워크스페이스를 검색합니다. 스파스 체크아웃에서 제외된 파일은 검색하지 않습니다.",
-      "findInFolder": "{{path}}에서 찾기"
+      "combinedSearchExplanation": "디스크에 있는 파일을 검색합니다."
     },
     "trashFailed": {
       "titleRecycleBin": "'{{name}}'을(를) 휴지통으로 이동하지 못했습니다. 영구적으로 삭제하시겠습니까?",
@@ -25977,8 +25920,7 @@
     "includePatternTooLong": "포함 패턴이 너무 깁니다",
     "excludePatternTooLong": "제외 패턴이 너무 깁니다",
     "textTooLong": "검색 텍스트가 너무 깁니다",
-    "textTimedOut": "검색 시간이 초과되었습니다",
-    "noResults": "결과가 없습니다. 다른 검색을 시도하거나 필터를 조정하세요."
+    "textTimedOut": "검색 시간이 초과되었습니다"
   },
   "csv": {
     "detectingDelimiter": "구분 기호 감지 중…",
@@ -26315,8 +26257,7 @@
         "running": "실행 중",
         "cancelled": "취소됨",
         "passing": "통과"
-      },
-      "open": "링크 열기"
+      }
     },
     "attachments": {
       "updateRuntime": "워크스페이스 링크를 변경하려면 원격 런타임을 업데이트하세요",
@@ -29749,8 +29690,7 @@
         "label": "사람으로 필터링",
         "you": "나",
         "everyone": "모두"
-      },
-      "new": "새 채팅"
+      }
     },
     "needs": {
       "access": "{{person}}님이 접근 권한을 요청함",
@@ -29770,8 +29710,7 @@
       "whereItRuns": "{{need}} · 실행 중인 곳에서 여세요",
       "pairedAsk": "{{from}}이(가) {{name}}에게 메시지를 보내려고 합니다",
       "pairedAskThisServer": "이 서버",
-      "pairedServerAccess": "{{server}}의 에이전트가 여기 있는 봇에게 메시지를 보내도록 허용할까요?",
-      "pairedAskDetail": "권한 · {{name}}에게 메시지 보내기"
+      "pairedServerAccess": "{{server}}의 에이전트가 여기 있는 봇에게 메시지를 보내도록 허용할까요?"
     },
     "panel": {
       "idle": "유휴",
@@ -31360,17 +31299,7 @@
       "allYourLinks": "내 링크 전체",
       "alreadyUpToDate": "링크가 이미 최신 상태입니다"
     },
-    "pairedServers": {
-      "add": "페어링된 서버 추가",
-      "allAdded": "페어링된 서버가 모두 추가되었습니다",
-      "heading": "페어링된 서버",
-      "info": "페어링된 서버 정보",
-      "none": "페어링된 서버 없음",
-      "remove": "제거",
-      "search": "페어링된 서버 검색",
-      "tooltip": "여기에 추가된 서버의 bots와 에이전트는 매번 나에게 묻지 않고 {{name}}에게 요청할 수 있습니다.",
-      "removeServer": "{{server}} 제거"
-    }
+    "pairedServers": {}
   },
   "plugins": {
     "blockedByTeam": "팀에서 차단했습니다.",

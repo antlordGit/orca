@@ -3658,10 +3658,7 @@
           "localBaseRefUnshallowFailedDescription": "Em vez disso, execute {{value0}} em um terminal deste repositório.",
           "localBaseRefRefreshTurnedOff": "O Orca não atualizará mais a {{value0}} local",
           "localBaseRefRefreshTurnedOffDescription": "Reative em Configurações › {{value0}}.",
-          "localBaseRefRefreshTurnOffFailed": "Não foi possível desativar {{value0}}",
-          "78e08cd877": "O Git não conseguiu excluir com segurança a branch \"{{value0}}\", então o Orca a manteve para evitar a perda de commits locais.",
-          "3b57982bf6": "O Git não conseguiu excluir com segurança a branch \"{{value0}}\" após excluir o espaço de trabalho \"{{value1}}\", então o Orca a manteve para evitar a perda de commits locais.",
-          "81f13f48d2": "O Git não conseguiu excluir com segurança a branch \"{{value0}}\" após excluir a worktree \"{{value1}}\", então o Orca a manteve para evitar a perda de commits locais."
+          "localBaseRefRefreshTurnOffFailed": "Não foi possível desativar {{value0}}"
         },
         "repos": {
           "2975400634": "Atualize o servidor Orca para abrir pastas que não são Git neste runtime.",
@@ -4763,8 +4760,7 @@
           "16a9f0446a": "Nenhuma configuração do Ghostty encontrada para importar",
           "ad19e5c916": "Importando…",
           "906c4373fe": "configurações",
-          "moreTerminalOptions": "Mais opções do terminal, como fonte, cursor e paleta, em <settings>Configurações → Terminal</settings>",
-          "8ca01945f2": "Divisores"
+          "moreTerminalOptions": "Mais opções do terminal, como fonte, cursor e paleta, em <settings>Configurações → Terminal</settings>"
         },
         "use": {
           "onboarding": {
@@ -5671,15 +5667,7 @@
             "e4d3288a81": "Tema Claro",
             "3fdccf0277": "Espaçamento Interno Vertical",
             "651c993c32": "Família de Fonte",
-            "64f6b4fdf6": "Foco Segue o Mouse",
-            "781f49d942": "divisor",
-            "77d9f9cd55": "Controla a linha divisória entre painéis no modo claro.",
-            "9c32726f47": "Controla a linha divisória entre painéis no modo escuro.",
-            "f637a7dee9": "espessura",
-            "e58d4040d0": "Espessura da linha divisória entre painéis.",
-            "9ae234eae2": "Espessura do Divisor",
-            "88f3d1cec0": "Cor do Divisor no Modo Escuro",
-            "18a9f63aff": "Cor do Divisor no Modo Claro"
+            "64f6b4fdf6": "Foco Segue o Mouse"
           },
           "windows": {
             "search": {
@@ -6887,19 +6875,7 @@
           "38df44846b": "Base Padrão da Worktree",
           "077dc18a4a": "Usar Global",
           "5ff7788414": "Local da Worktree",
-          "e856e61455": "Ícone do Projeto",
-          "availableHostsDescription": "Hosts onde este projeto está configurado.",
-          "availableHostsHelp": "Os caminhos do projeto e as configurações de worktree são específicos do host; criar um espaço de trabalho pode direcionar para qualquer configuração pronta.",
-          "viewingHost": "Visualizando host",
-          "currentSetup": "Atual",
-          "setupPathPending": "Caminho pendente",
-          "openSetup": "Abrir",
-          "hostAvailability": "Disponibilidade do host",
-          "hostAvailabilityHelp": "Adicione este mesmo projeto em outro host conectado.",
-          "addToAnotherHost": "Adicionar a outro host",
-          "hostWorkspaceWindowClosedHelp": "O servidor está acessível, mas sua janela do Orca está fechada. Abra o Orca em {{value0}} para usar esta configuração.",
-          "removeProjectKeepCheckouts": "Remova este projeto do Orca. Os checkouts que têm suas próprias configurações permanecem.",
-          "82733ff808": "Hosts Disponíveis"
+          "e856e61455": "Ícone do Projeto"
         },
         "Settings": {
           "3bf149e873": "Configurações do Projeto > {{value0}}",
@@ -7662,9 +7638,7 @@
           "d9c0df9673": "Altura de Linha",
           "bb4ac88514": "Peso da Fonte",
           "5ae74b7796": "Tipografia do Terminal",
-          "a157b95a08": "Família de Fonte",
-          "a14a427ae4": "Espessura da linha divisória entre painéis.",
-          "835aad4f9d": "Espessura do Divisor"
+          "a157b95a08": "Família de Fonte"
         },
         "CommitMessageAiPane": {
           "ad66ff886d": "Padrões da IA de Controle de Versão",
@@ -8789,12 +8763,7 @@
           "2318e07c68": "Modo do Tema",
           "3d91303d0d": "Tema Claro",
           "44a006ab99": "Tema Escuro",
-          "match_dark_mode_theme_description": "Compartilha o tema de terminal escuro no modo claro.",
-          "5e0c24b5c8": "Controla a linha divisória entre painéis no modo claro.",
-          "cbe56a0f79": "Controla a linha divisória entre painéis no modo escuro.",
-          "match_dark_mode_description": "Compartilha o tema de terminal escuro e a cor do divisor no modo claro.",
-          "43afde3df7": "Cor do Divisor no Modo Claro",
-          "3a05b51211": "Cor do Divisor no Modo Escuro"
+          "match_dark_mode_theme_description": "Compartilha o tema de terminal escuro no modo claro."
         },
         "BrowserUsePane": {
           "67d9a53f47": "Gerenciar perfis",
@@ -10353,9 +10322,7 @@
         },
         "TerminalSettingsPreview": {
           "a63953a48a": "Pré-visualizar tema {{value0}}",
-          "2c248fcc27": "Pré-visualizar tema",
-          "f8931d407d": "Mostrar divisor de painel na pré-visualização",
-          "50419052fe": "Divisor de painel"
+          "2c248fcc27": "Pré-visualizar tema"
         },
         "PrivacyDiagnosticsRows": {
           "5a7cbe069a": "DO_NOT_TRACK=1 está definido — a criação e o envio de arquivos de diagnóstico estão desativados.",
@@ -13068,8 +13035,7 @@
             "31b4c3195d": "Mais Ações do Explorador",
             "d95e30fe28": "Atualizar Explorador",
             "6026b16950": "Recolher Tudo",
-            "openInApp": "Abrir em {{app}}",
-            "c1f3f3ec70": "Buscar no conteúdo dos arquivos"
+            "openInApp": "Abrir em {{app}}"
           },
           "AiVaultSessionLimitMenu": {
             "historyDepth": "Profundidade do histórico: {{value0}}",
@@ -13091,8 +13057,7 @@
             "startAgent": "Iniciar agente"
           },
           "FileExplorer": {
-            "79b1537dd3": "Selecione um espaço de trabalho para navegar pelos arquivos",
-            "2f4483d6c4": "Nenhum arquivo corresponde a este filtro"
+            "79b1537dd3": "Selecione um espaço de trabalho para navegar pelos arquivos"
           },
           "SearchFilters": {
             "01e4671ccf": "arquivos a excluir (ex.: *.min.js, dist/**)",
@@ -13308,29 +13273,9 @@
             "workspaceHostUnresolved": "Não foi possível resolver o host do espaço de trabalho. Atualize o espaço de trabalho e tente novamente.",
             "branchDiscoveryFailed": "Falha na detecção de branches."
           },
-          "Search": {
-            "1abfb25a66": "Digite para buscar nos arquivos",
-            "d56d140747": "Pressione Enter para buscar",
-            "98c8435e36": "Selecione um espaço de trabalho para buscar",
-            "dcc294f28d": "(resultados truncados)",
-            "resultsInFiles": "{{results}} em {{files}}",
-            "resultCount_one": "{{count}} resultado",
-            "resultCount_other": "{{count}} resultados",
-            "resultCount_many": "{{count}} resultados",
-            "fileCount_one": "{{count}} arquivo",
-            "fileCount_other": "{{count}} arquivos",
-            "fileCount_many": "{{count}} arquivos"
-          },
-          "FileExplorerNameFilter": {
-            "26fb73c6e3": "Encontrar arquivos",
-            "4d5a6b2a49": "Limpar filtro de arquivos",
-            "7a9fb1e6aa": "Conteúdo"
-          },
-          "FileExplorerViewSwitch": {
-            "c4e9a2b713": "Nomes",
-            "b3c8f1a902": "Filtrar arquivos por nome",
-            "f8a2c4d1e0": "Modo de busca do Explorador"
-          }
+          "Search": {},
+          "FileExplorerNameFilter": {},
+          "FileExplorerViewSwitch": {}
         }
       },
       "sidebar": {
@@ -24109,8 +24054,7 @@
         "allow": "Permitir",
         "notNow": "Agora não",
         "serverTitle": "Permitir que agentes em {{server}} enviem mensagens aos bots daqui?",
-        "serverTitlePills": "Permitir que agentes em <server>{{server}}</server> enviem mensagens aos bots daqui?",
-        "titlePills": "<from>{{from}}</from> quer enviar uma mensagem para <to>{{to}}</to> neste computador"
+        "serverTitlePills": "Permitir que agentes em <server>{{server}}</server> enviem mensagens aos bots daqui?"
       },
       "clientAsk": {
         "declined": "Recusado",
@@ -26132,10 +26076,7 @@
       "scopeExplanation": "O seletor de pastas altera o que você vê, não quais arquivos estão no checkout. A raiz do repositório inclui os arquivos da raiz e das pastas ancestrais que estão no checkout.",
       "folderLoadError": "Não foi possível carregar esta pasta:",
       "emptyFolder": "Nenhum arquivo nesta pasta",
-      "combinedSearchExplanation": "A busca inclui arquivos presentes no disco.",
-      "searchScope": "Escopo da busca: arquivos do espaço de trabalho",
-      "searchExplanation": "Nomes filtra a pasta que você está visualizando. Conteúdo pesquisa em todo o espaço de trabalho. Arquivos omitidos pelo checkout esparso não são pesquisados.",
-      "findInFolder": "Buscar em {{path}}"
+      "combinedSearchExplanation": "A busca inclui arquivos presentes no disco."
     },
     "trashFailed": {
       "titleRecycleBin": "Não foi possível mover '{{name}}' para a Lixeira. Excluir permanentemente?",
@@ -26504,8 +26445,7 @@
     "excludePatternTooLong": "O padrão de exclusão é longo demais",
     "textTooLong": "O texto da pesquisa é longo demais",
     "unavailable": "Indisponível aqui",
-    "textTimedOut": "A busca excedeu o tempo limite",
-    "noResults": "Nenhum resultado. Tente outra busca ou ajuste os filtros."
+    "textTimedOut": "A busca excedeu o tempo limite"
   },
   "workspaceDeletion": {
     "preferenceSaveFailed": "Não foi possível salvar a preferência de exclusão",
@@ -26792,8 +26732,7 @@
       },
       "addEmoji": "Adicionar emoji",
       "addEmojiTooltip": "Adicione emoji (ou digite :)",
-      "noEmojiFound": "Nenhum emoji encontrado",
-      "open": "Abrir link"
+      "noEmojiFound": "Nenhum emoji encontrado"
     },
     "attachments": {
       "updateRuntime": "Atualize o runtime remoto para alterar os links do espaço de trabalho",
@@ -30001,8 +29940,7 @@
         "label": "Filtrar por pessoa",
         "you": "Você",
         "everyone": "Todos"
-      },
-      "new": "Novo chat"
+      }
     },
     "needs": {
       "chat": "Seu chat com {{name}}",
@@ -30022,8 +29960,7 @@
       "permissionTool": "Permissão · {{tool}}",
       "whereItRuns": "{{need}} · abra onde ele é executado",
       "pairedAskThisServer": "este servidor",
-      "pairedServerAccess": "Permitir que agentes em {{server}} enviem mensagens aos bots daqui?",
-      "pairedAskDetail": "Permissão · Enviar mensagem para {{name}}"
+      "pairedServerAccess": "Permitir que agentes em {{server}} enviem mensagens aos bots daqui?"
     },
     "panel": {
       "needYou_many": "{{count}} precisam de você",
@@ -31875,17 +31812,7 @@
       "allYourLinks": "Todos os seus links",
       "alreadyUpToDate": "O link já está atualizado"
     },
-    "pairedServers": {
-      "add": "Adicionar um servidor pareado",
-      "allAdded": "Todos os servidores pareados foram adicionados",
-      "heading": "Servidores pareados",
-      "info": "Sobre os servidores pareados",
-      "none": "Nenhum servidor pareado",
-      "remove": "Remover",
-      "search": "Pesquisar servidores pareados",
-      "tooltip": "Bots e agentes nestes servidores podem pedir a {{name}} sem perguntar a você toda vez.",
-      "removeServer": "Remover {{server}}"
-    }
+    "pairedServers": {}
   },
   "speechModelUpdate": {
     "update": "Atualizar",

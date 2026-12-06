@@ -1927,10 +1927,7 @@
           "localBaseRefUnshallowFailedDescription": "代わりに、このリポジトリのターミナルで {{value0}} を実行してください。",
           "localBaseRefRefreshTurnedOff": "Orca はローカルの {{value0}} を更新しなくなります",
           "localBaseRefRefreshTurnedOffDescription": "設定 › {{value0}} で再度オンにできます。",
-          "localBaseRefRefreshTurnOffFailed": "{{value0}} をオフにできませんでした",
-          "78e08cd877": "Git はブランチ\"{{value0}}\"を安全に削除できなかったため、Orca はローカルコミットを失わないように保持しました。",
-          "3b57982bf6": "ワークスペース\"{{value1}}\"を削除した後、Git はブランチ\"{{value0}}\"を安全に削除できなかったため、Orca はローカルコミットを失わないように保持しました。",
-          "81f13f48d2": "ワークツリー\"{{value1}}\"を削除した後、Git はブランチ\"{{value0}}\"を安全に削除できなかったため、Orca はローカルコミットを失わないように保持しました。"
+          "localBaseRefRefreshTurnOffFailed": "{{value0}} をオフにできませんでした"
         },
         "repos": {
           "2975400634": "Orca サーバーを更新して、このランタイムで Git 以外のフォルダーを開くようにします。",
@@ -9478,19 +9475,7 @@
           "38df44846b": "デフォルトのワークツリーベース",
           "077dc18a4a": "グローバルを使用する",
           "5ff7788414": "ワークツリーの場所",
-          "e856e61455": "プロジェクトアイコン",
-          "removeProjectKeepCheckouts": "このプロジェクトを Orca から削除します。独自の設定を持つチェックアウトは残ります。",
-          "availableHostsDescription": "このプロジェクトがセットアップ済みのホスト。",
-          "availableHostsHelp": "プロジェクトのパスとワークツリー設定はホストごとに異なります。ワークスペースの作成では、準備が整った任意のセットアップを対象にできます。",
-          "viewingHost": "表示中のホスト",
-          "currentSetup": "現在",
-          "setupPathPending": "パス保留中",
-          "openSetup": "オープン",
-          "hostAvailability": "ホストの可用性",
-          "hostAvailabilityHelp": "別の接続ホストに同じプロジェクトを追加します。",
-          "addToAnotherHost": "別のホストに追加",
-          "hostWorkspaceWindowClosedHelp": "サーバーにはアクセスできますが、Orca ウィンドウが閉じています。このセットアップを使用するには、{{value0}} で Orca を開いてください。",
-          "82733ff808": "利用可能なホスト"
+          "e856e61455": "プロジェクトアイコン"
         },
         "RepositorySourceControlAiActionRows": {
           "548a6e1281": "コマンドテンプレート",
@@ -9987,9 +9972,7 @@
           "d9c0df9673": "線の高さ",
           "bb4ac88514": "フォントの太さ",
           "5ae74b7796": "ターミナルのタイポグラフィー",
-          "a157b95a08": "フォントファミリー",
-          "a14a427ae4": "ペイン分割線の太さ。",
-          "835aad4f9d": "ディバイダーの厚さ"
+          "a157b95a08": "フォントファミリー"
         },
         "TerminalFontSizeSetting": {
           "9b5252c85a": "ピクセル",
@@ -10101,9 +10084,7 @@
         },
         "TerminalSettingsPreview": {
           "a63953a48a": "{{value0}} テーマのプレビュー",
-          "2c248fcc27": "プレビューテーマ",
-          "f8931d407d": "プレビューでペイン分割線を表示",
-          "50419052fe": "ペインディバイダ"
+          "2c248fcc27": "プレビューテーマ"
         },
         "TerminalThemeSections": {
           "d56af60e6f": "Orca がライトモードのときに使用されるテーマを選択します。",
@@ -10122,12 +10103,7 @@
           "2318e07c68": "テーマモード",
           "3d91303d0d": "ライトテーマ",
           "44a006ab99": "ダークテーマ",
-          "match_dark_mode_theme_description": "ライトモードでダークのターミナルテーマを共有します。",
-          "5e0c24b5c8": "ライトモードでのペイン間の分割線を制御します。",
-          "cbe56a0f79": "ダークモードでのペイン間の分割線を制御します。",
-          "match_dark_mode_description": "ライトモードでダークのターミナルテーマとディバイダー色を共有します。",
-          "43afde3df7": "ライトディバイダーの色",
-          "3a05b51211": "ダークディバイダーカラー"
+          "match_dark_mode_theme_description": "ライトモードでダークのターミナルテーマを共有します。"
         },
         "TerminalWindowSection": {
           "1705318506": "ANSIマゼンタ色",
@@ -11999,15 +11975,7 @@
             "e4d3288a81": "ライトテーマ",
             "3fdccf0277": "垂直パディング",
             "651c993c32": "フォントファミリー",
-            "64f6b4fdf6": "フォーカスはマウスに追従します",
-            "781f49d942": "ディバイダー",
-            "77d9f9cd55": "ライトモードでのペイン間の分割線を制御します。",
-            "9c32726f47": "ダークモードでのペイン間の分割線を制御します。",
-            "f637a7dee9": "厚さ",
-            "e58d4040d0": "ペイン分割線の太さ。",
-            "9ae234eae2": "ディバイダーの厚さ",
-            "88f3d1cec0": "ダークディバイダーカラー",
-            "18a9f63aff": "ライトディバイダーの色"
+            "64f6b4fdf6": "フォーカスはマウスに追従します"
           },
           "windows": {
             "search": {
@@ -14454,8 +14422,7 @@
             "741ff8a0d2": "プッシュして{{value0}}を作成"
           },
           "FileExplorer": {
-            "79b1537dd3": "ファイルを参照するワークスペースを選択",
-            "2f4483d6c4": "このフィルターに一致するファイルはありません"
+            "79b1537dd3": "ファイルを参照するワークスペースを選択"
           },
           "FileExplorerBackgroundMenu": {
             "3b5e2dcb8d": "新規フォルダー",
@@ -14498,8 +14465,7 @@
             "31b4c3195d": "エクスプローラーのその他の操作",
             "d95e30fe28": "エクスプローラーを更新する",
             "6026b16950": "すべて折りたたむ",
-            "openInApp": "{{app}} で開く",
-            "c1f3f3ec70": "ファイル内容を検索"
+            "openInApp": "{{app}} で開く"
           },
           "FileExplorerTreeStatus": {
             "ce03835e1f": "このワークスペースにはファイルがありません",
@@ -15938,27 +15904,9 @@
             "workspaceHostUnresolved": "ワークスペースのホストを特定できません。ワークスペースを更新して再試行してください。",
             "branchDiscoveryFailed": "ブランチの検出に失敗しました。"
           },
-          "Search": {
-            "1abfb25a66": "ファイル内を検索するために入力します",
-            "d56d140747": "Enterを押して検索します",
-            "98c8435e36": "検索するワークスペースを選択",
-            "dcc294f28d": "(結果は切り捨てられています)",
-            "resultsInFiles": "{{files}}に {{results}}",
-            "resultCount_one": "{{count}} 件の結果",
-            "resultCount_other": "{{count}} 件の結果",
-            "fileCount_one": "{{count}} 個のファイル",
-            "fileCount_other": "{{count}} 個のファイル"
-          },
-          "FileExplorerNameFilter": {
-            "26fb73c6e3": "ファイルを検索",
-            "4d5a6b2a49": "ファイルフィルターをクリア",
-            "7a9fb1e6aa": "内容"
-          },
-          "FileExplorerViewSwitch": {
-            "c4e9a2b713": "名前",
-            "b3c8f1a902": "ファイル名でフィルター",
-            "f8a2c4d1e0": "エクスプローラー検索モード"
-          }
+          "Search": {},
+          "FileExplorerNameFilter": {},
+          "FileExplorerViewSwitch": {}
         }
       },
       "repo": {
@@ -16144,8 +16092,7 @@
           "16a9f0446a": "インポートする Ghostty 設定が見つかりません",
           "ad19e5c916": "インポート中…",
           "906c4373fe": "設定",
-          "moreTerminalOptions": "フォント、カーソル、パレットなどのターミナルオプションは <settings>設定 → ターミナル</settings>から変更できます",
-          "8ca01945f2": "ディバイダー"
+          "moreTerminalOptions": "フォント、カーソル、パレットなどのターミナルオプションは <settings>設定 → ターミナル</settings>から変更できます"
         },
         "use": {
           "onboarding": {
@@ -22139,8 +22086,7 @@
         "allow": "許可",
         "notNow": "今はしない",
         "serverTitle": "{{server}} の Agent がここのボットにメッセージを送ることを許可しますか？",
-        "serverTitlePills": "<server>{{server}}</server> の Agent がここのボットにメッセージを送ることを許可しますか？",
-        "titlePills": "<from>{{from}}</from> がこのコンピュータ上の <to>{{to}}</to> にメッセージを送ろうとしています"
+        "serverTitlePills": "<server>{{server}}</server> の Agent がここのボットにメッセージを送ることを許可しますか？"
       },
       "clientAsk": {
         "declined": "拒否しました",
@@ -25160,10 +25106,7 @@
       "scopeExplanation": "フォルダーの選択で変わるのは表示範囲です。チェックアウトされるファイルは変わりません。リポジトリルートには、ルートと親フォルダーにチェックアウトされたファイルも表示されます。",
       "folderLoadError": "このフォルダーを読み込めませんでした：",
       "emptyFolder": "このフォルダーにはファイルがありません",
-      "combinedSearchExplanation": "ディスク上にあるファイルが検索対象です。",
-      "searchScope": "検索範囲: ワークスペースのファイル",
-      "searchExplanation": "「名前」は表示中のフォルダーを絞り込みます。「内容」はワークスペース全体を検索します。スパースチェックアウトで除外されたファイルは検索されません。",
-      "findInFolder": "{{path}} 内を検索"
+      "combinedSearchExplanation": "ディスク上にあるファイルが検索対象です。"
     },
     "trashFailed": {
       "titleRecycleBin": "「{{name}}」をごみ箱に移動できませんでした。完全に削除しますか？",
@@ -25642,8 +25585,7 @@
     "excludePatternTooLong": "除外するパターンが長すぎます",
     "textTooLong": "検索テキストが長すぎます",
     "unavailable": "ここでは利用できません",
-    "textTimedOut": "検索がタイムアウトしました",
-    "noResults": "結果がありません。別の検索を試すか、フィルターを調整してください。"
+    "textTimedOut": "検索がタイムアウトしました"
   },
   "csv": {
     "detectingDelimiter": "デリミタを検出中…",
@@ -25977,8 +25919,7 @@
         "running": "保留中",
         "cancelled": "キャンセル済み",
         "passing": "合格"
-      },
-      "open": "リンクを開く"
+      }
     },
     "attachments": {
       "updateRuntime": "ワークスペースのリンクを変更するには、リモートランタイムを更新してください",
@@ -29063,8 +29004,7 @@
         "label": "人で絞り込む",
         "you": "自分",
         "everyone": "全員"
-      },
-      "new": "新規チャット"
+      }
     },
     "needs": {
       "access": "{{person}} がアクセスをリクエストしました",
@@ -29084,8 +29024,7 @@
       "whereItRuns": "{{need}} · 実行元のコンピュータで開いてください",
       "pairedAsk": "{{from}} が {{name}} にメッセージを送ろうとしています",
       "pairedAskThisServer": "このサーバー",
-      "pairedServerAccess": "{{server}} の Agent がここのボットにメッセージを送ることを許可しますか？",
-      "pairedAskDetail": "権限 · {{name}} にメッセージを送信"
+      "pairedServerAccess": "{{server}} の Agent がここのボットにメッセージを送ることを許可しますか？"
     },
     "panel": {
       "idle": "アイドル",
@@ -30643,17 +30582,7 @@
       "allYourLinks": "すべてのリンク",
       "alreadyUpToDate": "リンクはすでに最新です"
     },
-    "pairedServers": {
-      "add": "ペアリング済みサーバーを追加",
-      "allAdded": "すべてのペアリング済みサーバーを追加済みです",
-      "heading": "ペアリング済みサーバー",
-      "info": "ペアリング済みサーバーについて",
-      "none": "ペアリング済みサーバーはありません",
-      "remove": "削除",
-      "search": "ペアリング済みサーバーを検索",
-      "tooltip": "これらのサーバー上のボットと Agent は、毎回確認しなくても {{name}} に依頼できます。",
-      "removeServer": "{{server}} を削除"
-    }
+    "pairedServers": {}
   },
   "speechModelUpdate": {
     "update": "更新",

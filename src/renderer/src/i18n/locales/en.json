@@ -2693,12 +2693,7 @@
         "closeAccount": "close account",
         "gdpr": "GDPR"
       },
-      "nativeConfirm": {
-        "confirm": "Delete account",
-        "cancel": "Cancel",
-        "message": "Delete Orca account {{email}}?",
-        "detail": "This permanently deletes your Orca cloud account and signs you out on every device. You can’t undo this."
-      }
+      "nativeConfirm": {}
     },
     "projects": {
       "showCheckouts": "Show checkouts for {{name}}",
@@ -3059,10 +3054,7 @@
           "localBaseRefUndoUncertain": "{{value0}} still has your commits",
           "localBaseRefSyncUnverifiable": "Orca couldn’t confirm {{value0}} is free.",
           "localBaseRefSyncNotEligible": "Local {{value0}} no longer qualifies for Sync.",
-          "localBaseRefUndoUnavailable": "Undo is no longer available.",
-          "78e08cd877": "Git could not safely delete branch \"{{value0}}\", so Orca kept it to avoid losing local commits.",
-          "3b57982bf6": "Git could not safely delete branch \"{{value0}}\" after deleting workspace \"{{value1}}\", so Orca kept it to avoid losing local commits.",
-          "81f13f48d2": "Git could not safely delete branch \"{{value0}}\" after deleting worktree \"{{value1}}\", so Orca kept it to avoid losing local commits."
+          "localBaseRefUndoUnavailable": "Undo is no longer available."
         },
         "repos": {
           "2975400634": "Update Orca server to open non-Git folders on this runtime.",
@@ -10872,19 +10864,7 @@
           "38df44846b": "Default worktree base",
           "077dc18a4a": "Use global",
           "5ff7788414": "Worktree location",
-          "e856e61455": "Project icon",
-          "removeProjectKeepCheckouts": "Remove this project from Orca. Checkouts that have their own settings stay.",
-          "availableHostsDescription": "Hosts where this project is set up.",
-          "availableHostsHelp": "Project paths and worktree settings are host-specific; creating a workspace can target any ready setup.",
-          "viewingHost": "Viewing host",
-          "currentSetup": "Current",
-          "setupPathPending": "Path pending",
-          "openSetup": "Open",
-          "hostAvailability": "Host availability",
-          "hostAvailabilityHelp": "Add this same project on another connected host.",
-          "addToAnotherHost": "Add to another host",
-          "hostWorkspaceWindowClosedHelp": "The server is reachable but its Orca window is closed. Open Orca on {{value0}} to use this setup.",
-          "82733ff808": "Available hosts"
+          "e856e61455": "Project icon"
         },
         "RepositorySourceControlAiActionRows": {
           "548a6e1281": "Command template",
@@ -11384,9 +11364,7 @@
           "d9c0df9673": "Line height",
           "bb4ac88514": "Font weight",
           "5ae74b7796": "Terminal typography",
-          "a157b95a08": "Font family",
-          "a14a427ae4": "Thickness of the pane divider line.",
-          "835aad4f9d": "Divider thickness"
+          "a157b95a08": "Font family"
         },
         "TerminalAdvancedTypographyControls": {
           "0e0d1ee15a": "Adjust independently from Font Weight. Some fonts map several values to one face, so lower Font Weight or choose another font if bold looks unchanged.",
@@ -11502,9 +11480,7 @@
         },
         "TerminalSettingsPreview": {
           "a63953a48a": "Preview {{value0}} theme",
-          "2c248fcc27": "Preview theme",
-          "f8931d407d": "Show pane divider in preview",
-          "50419052fe": "Pane divider"
+          "2c248fcc27": "Preview theme"
         },
         "TerminalThemeSections": {
           "d56af60e6f": "Choose the theme used when Orca is in light mode.",
@@ -11523,12 +11499,7 @@
           "2318e07c68": "Theme mode",
           "3d91303d0d": "Light theme",
           "44a006ab99": "Dark theme",
-          "match_dark_mode_theme_description": "Share the dark terminal theme in light mode.",
-          "5e0c24b5c8": "Controls the split divider line between panes in light mode.",
-          "cbe56a0f79": "Controls the split divider line between panes in dark mode.",
-          "match_dark_mode_description": "Share the dark terminal theme and divider color in light mode.",
-          "43afde3df7": "Light divider color",
-          "3a05b51211": "Dark divider color"
+          "match_dark_mode_theme_description": "Share the dark terminal theme in light mode."
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI magenta color",
@@ -13447,15 +13418,7 @@
             "e4d3288a81": "Light theme",
             "3fdccf0277": "Vertical padding",
             "651c993c32": "Font family",
-            "64f6b4fdf6": "Focus follows mouse",
-            "781f49d942": "divider",
-            "77d9f9cd55": "Controls the split divider line between panes in light mode.",
-            "9c32726f47": "Controls the split divider line between panes in dark mode.",
-            "f637a7dee9": "thickness",
-            "e58d4040d0": "Thickness of the pane divider line.",
-            "9ae234eae2": "Divider thickness",
-            "88f3d1cec0": "Dark divider color",
-            "18a9f63aff": "Light divider color"
+            "64f6b4fdf6": "Focus follows mouse"
           },
           "windows": {
             "search": {
@@ -15977,8 +15940,7 @@
             "stopGeneratingDetails": "Stop"
           },
           "FileExplorer": {
-            "79b1537dd3": "Select a workspace to browse files",
-            "2f4483d6c4": "No files match this filter"
+            "79b1537dd3": "Select a workspace to browse files"
           },
           "FileExplorerBackgroundMenu": {
             "3b5e2dcb8d": "New Folder",
@@ -16021,8 +15983,7 @@
             "31b4c3195d": "More Explorer Actions",
             "d95e30fe28": "Refresh Explorer",
             "6026b16950": "Collapse All",
-            "openInApp": "Open in {{app}}",
-            "c1f3f3ec70": "Search file contents"
+            "openInApp": "Open in {{app}}"
           },
           "FileExplorerTreeStatus": {
             "ce03835e1f": "No files in this workspace",
@@ -17490,27 +17451,9 @@
             "workspaceHostUnresolved": "The workspace host is unresolved. Refresh the workspace and retry.",
             "branchDiscoveryFailed": "Branch discovery failed."
           },
-          "Search": {
-            "1abfb25a66": "Type to search in files",
-            "d56d140747": "Press Enter to search",
-            "98c8435e36": "Select a workspace to search",
-            "dcc294f28d": "(results truncated)",
-            "resultsInFiles": "{{results}} in {{files}}",
-            "resultCount_one": "{{count}} result",
-            "resultCount_other": "{{count}} results",
-            "fileCount_one": "{{count}} file",
-            "fileCount_other": "{{count}} files"
-          },
-          "FileExplorerNameFilter": {
-            "26fb73c6e3": "Find files",
-            "4d5a6b2a49": "Clear file filter",
-            "7a9fb1e6aa": "Contents"
-          },
-          "FileExplorerViewSwitch": {
-            "c4e9a2b713": "Names",
-            "b3c8f1a902": "Filter files by name",
-            "f8a2c4d1e0": "Explorer search mode"
-          }
+          "Search": {},
+          "FileExplorerNameFilter": {},
+          "FileExplorerViewSwitch": {}
         }
       },
       "repo": {
@@ -17700,8 +17643,7 @@
           "16a9f0446a": "No Ghostty settings found to import",
           "ad19e5c916": "Importing…",
           "906c4373fe": "settings",
-          "moreTerminalOptions": "More terminal options, including font, cursor, and palette, in <settings>Settings → Terminal</settings>",
-          "8ca01945f2": "Dividers"
+          "moreTerminalOptions": "More terminal options, including font, cursor, and palette, in <settings>Settings → Terminal</settings>"
         },
         "use": {
           "onboarding": {
@@ -23460,9 +23402,7 @@
         "statusHasUsageAutoScheduled": "{{agent}} has usage again. Automatic continuation is scheduled; open More actions to cancel it.",
         "statusCanContinueNowAutoScheduled": "{{agent}} can continue now. Automatic continuation is scheduled; open More actions to cancel it.",
         "statusAccountOutOfQuotaAuto": "{{account}} is out of quota until {{time}}. Orca will continue this chat at {{autoTime}}.",
-        "statusUnnamedAccountOutOfQuotaAuto": "That account is out of quota until {{time}}. Orca will continue this chat at {{autoTime}}.",
-        "allAccountsSpent": "All {{agent}} accounts are out",
-        "allAccountsSpentUntil": "All {{agent}} accounts are out · first back {{time}}"
+        "statusUnnamedAccountOutOfQuotaAuto": "That account is out of quota until {{time}}. Orca will continue this chat at {{autoTime}}."
       },
       "usageLimitAutoContinue": {
         "cancelFailed": "Couldn't cancel automatic continuation. Try again.",
@@ -23961,8 +23901,7 @@
         "allow": "Allow",
         "notNow": "Not now",
         "serverTitle": "Let agents on {{server}} message bots here?",
-        "serverTitlePills": "Let agents on <server>{{server}}</server> message bots here?",
-        "titlePills": "<from>{{from}}</from> wants to message <to>{{to}}</to> on this computer"
+        "serverTitlePills": "Let agents on <server>{{server}}</server> message bots here?"
       },
       "clientAsk": {
         "declined": "Declined",
@@ -24089,8 +24028,7 @@
       },
       "harnessSwitch": {
         "switchTo": "Switch to {{agent}}",
-        "pendingNextTurn": "Switches to {{agent}} for your next message",
-        "failed": "Could not switch agent"
+        "pendingNextTurn": "Switches to {{agent}} for your next message"
       },
       "sharedHeld": {
         "waiting": "Waiting for {{owner}}’s computer",
@@ -26542,10 +26480,7 @@
       "scopeExplanation": "The folder picker changes what you see, not which files are checked out. Repository root includes the checked-out root and ancestor files.",
       "folderLoadError": "Could not load this folder:",
       "emptyFolder": "No files in this folder",
-      "combinedSearchExplanation": "Search covers files present on disk.",
-      "searchScope": "Search scope: workspace files",
-      "searchExplanation": "Names filters the folder you are viewing. Contents searches across the workspace. Files omitted by sparse checkout are not searched.",
-      "findInFolder": "Find in {{path}}"
+      "combinedSearchExplanation": "Search covers files present on disk."
     },
     "trashFailed": {
       "titleRecycleBin": "Couldn't move '{{name}}' to the Recycle Bin. Delete it permanently?",
@@ -26909,17 +26844,9 @@
     },
     "automaticSwitch": {
       "saveFailed": "Could not save automatic account switching",
-      "title": "Switch accounts automatically",
-      "dialogTitle": "Switch accounts automatically?",
-      "risk": "When an agent runs out of usage, Orca switches to your next saved account. Providers may restrict accounts that switch automatically.",
-      "acceptRisk": "I understand and accept this risk",
-      "cancel": "Cancel",
-      "confirm": "Turn on"
+      "title": "Switch accounts automatically"
     },
-    "experiment": {
-      "title": "Account order and auto-switching",
-      "description": "Reorder saved accounts and opt in to automatic switching."
-    }
+    "experiment": {}
   },
   "fileSearch": {
     "failed": "Search failed. Try again.",
@@ -26933,8 +26860,7 @@
     "includePatternTooLong": "Include pattern is too long",
     "excludePatternTooLong": "Exclude pattern is too long",
     "textTooLong": "Search text is too long",
-    "textTimedOut": "Search timed out",
-    "noResults": "No results. Try another search or adjust your filters."
+    "textTimedOut": "Search timed out"
   },
   "workspaceDeletion": {
     "preferenceSaveFailed": "Could not save deletion preference",
@@ -27217,8 +27143,7 @@
         "running": "running",
         "cancelled": "cancelled",
         "passing": "passing"
-      },
-      "open": "Open link"
+      }
     },
     "attachments": {
       "updateRuntime": "Update the remote runtime to change workspace links",
@@ -31530,8 +31455,7 @@
       "whereItRuns": "{{need}} · open it where it runs",
       "pairedAsk": "{{from}} wants to message {{name}}",
       "pairedAskThisServer": "this server",
-      "pairedServerAccess": "Let agents on {{server}} message bots here?",
-      "pairedAskDetail": "Permission · Message {{name}}"
+      "pairedServerAccess": "Let agents on {{server}} message bots here?"
     },
     "upcoming": {
       "empty": "Ask {{name}} in chat to run something on a schedule or when something happens.",
@@ -31749,8 +31673,7 @@
         "label": "Filter by person",
         "you": "You",
         "everyone": "Everyone"
-      },
-      "new": "New chat"
+      }
     },
     "cloudSignIn": {
       "automationScheduledOnly": "Runs on its schedule only: its events are paused while signed out of Orca",
@@ -32386,17 +32309,7 @@
       "backTip": "Back (Esc)"
     },
     "offline": "Offline",
-    "pairedServers": {
-      "add": "Add a paired server",
-      "allAdded": "Every paired server is added",
-      "heading": "Paired servers",
-      "info": "About paired servers",
-      "none": "No paired servers",
-      "remove": "Remove",
-      "search": "Search paired servers",
-      "tooltip": "Bots and agents on these servers can ask {{name}} without asking you each time.",
-      "removeServer": "Remove {{server}}"
-    }
+    "pairedServers": {}
   },
   "plugins": {
     "blockedByTeam": "Blocked by your team.",

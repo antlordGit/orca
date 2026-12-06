@@ -1939,10 +1939,7 @@
                 }
               }
             }
-          },
-          "78e08cd877": "Git 无法安全删除分支“{{value0}}”，因此 Orca 将其保留以避免丢失本地提交",
-          "3b57982bf6": "删除工作区“{{value1}}”后，Git 无法安全删除分支“{{value0}}”，因此 Orca 将其保留以避免丢失本地提交",
-          "81f13f48d2": "删除工作树“{{value1}}”后，Git 无法安全删除分支“{{value0}}”，因此 Orca 将其保留以避免丢失本地提交"
+          }
         },
         "repos": {
           "2975400634": "请更新 Orca 服务器，以便在此运行时打开非 Git 文件夹",
@@ -9482,19 +9479,7 @@
           "38df44846b": "默认工作树基础",
           "077dc18a4a": "使用全局",
           "5ff7788414": "工作树位置",
-          "e856e61455": "项目图标",
-          "removeProjectKeepCheckouts": "从 Orca 中移除该项目，拥有独立设置的仓库副本将保留",
-          "availableHostsDescription": "已设置此项目的主机",
-          "availableHostsHelp": "项目路径和工作树设置按主机独立，创建工作区时可指向任意已就绪的设置",
-          "viewingHost": "查看主机",
-          "currentSetup": "当前",
-          "setupPathPending": "路径待定",
-          "openSetup": "打开",
-          "hostAvailability": "主机可用性",
-          "hostAvailabilityHelp": "在另一台已连接的主机上添加此项目",
-          "addToAnotherHost": "添加到其他主机",
-          "hostWorkspaceWindowClosedHelp": "服务器可达，但其 Orca 窗口已关闭，请在 {{value0}} 上打开 Orca 以使用此配置",
-          "82733ff808": "可用主机"
+          "e856e61455": "项目图标"
         },
         "RepositorySourceControlAiActionRows": {
           "548a6e1281": "提示词模板",
@@ -9991,9 +9976,7 @@
           "bb4ac88514": "字体粗细",
           "5ae74b7796": "终端排版",
           "a157b95a08": "字体家族",
-          "kitty_import": "从 Kitty 导入",
-          "a14a427ae4": "窗格分隔线的厚度",
-          "835aad4f9d": "分隔线粗细"
+          "kitty_import": "从 Kitty 导入"
         },
         "TerminalFontSizeSetting": {
           "9b5252c85a": "像素",
@@ -10105,9 +10088,7 @@
         },
         "TerminalSettingsPreview": {
           "a63953a48a": "预览 {{value0}} 主题",
-          "2c248fcc27": "预览主题",
-          "f8931d407d": "在预览中显示窗格分隔线",
-          "50419052fe": "窗格分隔线"
+          "2c248fcc27": "预览主题"
         },
         "TerminalThemeSections": {
           "d56af60e6f": "选择 Orca 处于浅色模式时使用的主题",
@@ -10126,12 +10107,7 @@
           "44a006ab99": "深色主题",
           "deleted_imported_theme": "已删除“{{value0}}”",
           "undo": "撤销",
-          "match_dark_mode_theme_description": "在浅色模式中共享深色终端主题",
-          "5e0c24b5c8": "控制浅色模式下窗格之间的分割分隔线",
-          "cbe56a0f79": "控制深色模式下窗格之间的分割分隔线",
-          "match_dark_mode_description": "在浅色模式中共享深色终端主题和分隔线颜色",
-          "43afde3df7": "浅色模式分隔线颜色",
-          "3a05b51211": "深色分隔线颜色"
+          "match_dark_mode_theme_description": "在浅色模式中共享深色终端主题"
         },
         "TerminalWindowSection": {
           "1705318506": "ANSI 洋红色",
@@ -12036,15 +12012,7 @@
             "651c993c32": "字体家族",
             "64f6b4fdf6": "焦点跟随鼠标",
             "kitty_import": "从 Kitty 导入",
-            "kitty_import_description": "一次性从 kitty.conf 导入支持的设置",
-            "781f49d942": "分隔线",
-            "77d9f9cd55": "控制浅色模式下窗格之间的分割分隔线",
-            "9c32726f47": "控制深色模式下窗格之间的分割分隔线",
-            "f637a7dee9": "厚度",
-            "e58d4040d0": "窗格分隔线的厚度",
-            "9ae234eae2": "分隔线粗细",
-            "88f3d1cec0": "深色分隔线颜色",
-            "18a9f63aff": "浅色模式分隔线颜色"
+            "kitty_import_description": "一次性从 kitty.conf 导入支持的设置"
           },
           "windows": {
             "search": {
@@ -14582,8 +14550,7 @@
             "741ff8a0d2": "推送并创建 {{value0}}"
           },
           "FileExplorer": {
-            "79b1537dd3": "选择一个工作区来浏览文件",
-            "2f4483d6c4": "没有文件匹配此筛选条件"
+            "79b1537dd3": "选择一个工作区来浏览文件"
           },
           "FileExplorerBackgroundMenu": {
             "3b5e2dcb8d": "新建文件夹",
@@ -14626,8 +14593,7 @@
             "31b4c3195d": "更多文件管理器操作",
             "d95e30fe28": "刷新文件管理器",
             "6026b16950": "全部折叠",
-            "openInApp": "在 {{app}} 中打开",
-            "c1f3f3ec70": "搜索文件内容"
+            "openInApp": "在 {{app}} 中打开"
           },
           "FileExplorerTreeStatus": {
             "ce03835e1f": "此工作区中没有文件",
@@ -16066,27 +16032,9 @@
             "workspaceHostUnresolved": "无法解析工作区主机。请刷新工作区后重试",
             "branchDiscoveryFailed": "分支发现失败"
           },
-          "Search": {
-            "1abfb25a66": "输入要在文件中搜索的内容",
-            "d56d140747": "按 Enter 进行搜索",
-            "98c8435e36": "选择要搜索的工作区",
-            "dcc294f28d": "(结果被截断)",
-            "resultsInFiles": "{{files}}中共 {{results}}",
-            "resultCount_one": "{{count}} 个结果",
-            "resultCount_other": "{{count}} 个结果",
-            "fileCount_one": "{{count}} 个文件",
-            "fileCount_other": "{{count}} 个文件"
-          },
-          "FileExplorerNameFilter": {
-            "26fb73c6e3": "查找文件",
-            "4d5a6b2a49": "清除文件筛选器",
-            "7a9fb1e6aa": "内容"
-          },
-          "FileExplorerViewSwitch": {
-            "c4e9a2b713": "名称",
-            "b3c8f1a902": "按名称筛选文件",
-            "f8a2c4d1e0": "资源管理器搜索模式"
-          }
+          "Search": {},
+          "FileExplorerNameFilter": {},
+          "FileExplorerViewSwitch": {}
         }
       },
       "repo": {
@@ -16272,8 +16220,7 @@
           "16a9f0446a": "找不到要导入的 Ghostty 设置",
           "ad19e5c916": "导入中…",
           "906c4373fe": "设置",
-          "moreTerminalOptions": "更多终端选项（包括字体、光标和配色）位于 <settings>设置 → 终端</settings>",
-          "8ca01945f2": "分隔线"
+          "moreTerminalOptions": "更多终端选项（包括字体、光标和配色）位于 <settings>设置 → 终端</settings>"
         },
         "use": {
           "onboarding": {
@@ -22204,8 +22151,7 @@
         "allow": "允许",
         "notNow": "暂不",
         "serverTitle": "允许 {{server}} 上的代理向这里的机器人发送消息？",
-        "serverTitlePills": "允许 <server>{{server}}</server> 上的代理向这里的机器人发送消息？",
-        "titlePills": "<from>{{from}}</from> 想给此计算机上的 <to>{{to}}</to> 发消息"
+        "serverTitlePills": "允许 <server>{{server}}</server> 上的代理向这里的机器人发送消息？"
       },
       "clientAsk": {
         "declined": "已拒绝",
@@ -25330,10 +25276,7 @@
       "scopeExplanation": "文件夹选择器只改变显示范围，不会改变检出的文件，仓库根目录视图也会显示根目录和上级文件夹中已检出的文件",
       "folderLoadError": "无法加载此文件夹：",
       "emptyFolder": "此文件夹中没有文件",
-      "combinedSearchExplanation": "搜索磁盘上现有的文件。",
-      "searchScope": "搜索范围：工作区文件",
-      "searchExplanation": "“名称”筛选当前查看的文件夹，“内容”搜索整个工作区，稀疏检出排除的文件不会被搜索",
-      "findInFolder": "在 {{path}} 中查找"
+      "combinedSearchExplanation": "搜索磁盘上现有的文件。"
     },
     "trashFailed": {
       "titleRecycleBin": "无法将“{{name}}”移到回收站。是否永久删除？",
@@ -25812,8 +25755,7 @@
     "excludePatternTooLong": "排除模式过长",
     "textTooLong": "搜索文本过长",
     "unavailable": "此处不可用",
-    "textTimedOut": "搜索超时",
-    "noResults": "没有结果。请尝试其他搜索或调整筛选条件"
+    "textTimedOut": "搜索超时"
   },
   "csv": {
     "detectingDelimiter": "正在检测分隔符…",
@@ -26147,8 +26089,7 @@
       },
       "addEmoji": "添加表情符号",
       "addEmojiTooltip": "添加表情符号（或输入 :）",
-      "noEmojiFound": "未找到表情符号",
-      "open": "打开链接"
+      "noEmojiFound": "未找到表情符号"
     },
     "attachments": {
       "updateRuntime": "更新远程运行时以更改工作区关联",
@@ -28885,8 +28826,7 @@
       "whereItRuns": "{{need}} · 请在它运行的位置打开",
       "pairedAsk": "{{from}} 想要给 {{name}} 发消息",
       "pairedAskThisServer": "此服务器",
-      "pairedServerAccess": "允许 {{server}} 上的代理向这里的机器人发送消息？",
-      "pairedAskDetail": "权限 · 给 {{name}} 发消息"
+      "pairedServerAccess": "允许 {{server}} 上的代理向这里的机器人发送消息？"
     },
     "chats": {
       "untitled": "新聊天",
@@ -28949,8 +28889,7 @@
         "label": "按人员筛选",
         "you": "你",
         "everyone": "所有人"
-      },
-      "new": "新建聊天"
+      }
     },
     "items": {
       "view": {
@@ -31182,17 +31121,7 @@
       "allYourLinks": "你的所有链接",
       "alreadyUpToDate": "链接已是最新"
     },
-    "pairedServers": {
-      "add": "添加已配对的服务器",
-      "allAdded": "所有已配对的服务器均已添加",
-      "heading": "已配对的服务器",
-      "info": "关于已配对的服务器",
-      "none": "没有已配对的服务器",
-      "remove": "移除",
-      "removeServer": "移除 {{server}}",
-      "search": "搜索已配对的服务器",
-      "tooltip": "这些服务器上的 bot 和智能体可以向 {{name}} 提问，无需每次征得你的同意"
-    }
+    "pairedServers": {}
   },
   "speechModelUpdate": {
     "update": "更新",

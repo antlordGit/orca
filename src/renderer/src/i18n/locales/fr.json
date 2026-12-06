@@ -2389,10 +2389,7 @@
           "localBaseRefUnshallowFailedDescription": "Exécutez plutôt {{value0}} dans un terminal de ce dépôt.",
           "localBaseRefRefreshTurnedOff": "Orca ne mettra plus à jour {{value0}} locale",
           "localBaseRefRefreshTurnedOffDescription": "Réactivez-le dans Paramètres › {{value0}}.",
-          "localBaseRefRefreshTurnOffFailed": "Impossible de désactiver {{value0}}",
-          "78e08cd877": "Git n'a pas pu supprimer la branche « {{value0}} » sans risque, Orca l'a donc conservée pour éviter de perdre des commits locaux.",
-          "3b57982bf6": "Git n'a pas pu supprimer la branche « {{value0}} » sans risque après la suppression de l'espace de travail « {{value1}} », Orca l'a donc conservée pour éviter de perdre des commits locaux.",
-          "81f13f48d2": "Git n'a pas pu supprimer la branche « {{value0}} » sans risque après la suppression du worktree « {{value1}} », Orca l'a donc conservée pour éviter de perdre des commits locaux."
+          "localBaseRefRefreshTurnOffFailed": "Impossible de désactiver {{value0}}"
         },
         "repos": {
           "2975400634": "Mettez à jour le serveur Orca pour ouvrir des dossiers non Git sur ce runtime.",
@@ -10200,19 +10197,7 @@
           "38df44846b": "Base de worktree par défaut",
           "077dc18a4a": "Utiliser le réglage global",
           "5ff7788414": "Emplacement des worktrees",
-          "e856e61455": "Icône du projet",
-          "removeProjectKeepCheckouts": "Retirer ce projet d'Orca. Les checkouts qui ont leurs propres paramètres sont conservés.",
-          "availableHostsDescription": "Hôtes où ce projet est configuré.",
-          "availableHostsHelp": "Les chemins de projet et les réglages de worktree sont propres à chaque hôte ; la création d'un espace de travail peut cibler toute configuration prête.",
-          "viewingHost": "Hôte affiché",
-          "currentSetup": "Actuel",
-          "setupPathPending": "Chemin en attente",
-          "openSetup": "Ouvert",
-          "hostAvailability": "Disponibilité de l'hôte",
-          "hostAvailabilityHelp": "Ajoutez ce même projet sur un autre hôte connecté.",
-          "addToAnotherHost": "Ajouter à un autre hôte",
-          "hostWorkspaceWindowClosedHelp": "Le serveur est joignable mais sa fenêtre Orca est fermée. Ouvrez Orca sur {{value0}} pour utiliser cette configuration.",
-          "82733ff808": "Hôtes disponibles"
+          "e856e61455": "Icône du projet"
         },
         "RepositorySourceControlAiActionRows": {
           "548a6e1281": "Modèle de commande",
@@ -10709,9 +10694,7 @@
           "d9c0df9673": "Hauteur de ligne",
           "bb4ac88514": "Graisse de la police",
           "5ae74b7796": "Typographie du terminal",
-          "a157b95a08": "Famille de polices",
-          "a14a427ae4": "Épaisseur de la ligne de séparation des volets.",
-          "835aad4f9d": "Épaisseur du séparateur"
+          "a157b95a08": "Famille de polices"
         },
         "TerminalAdvancedTypographyControls": {
           "0e0d1ee15a": "À ajuster indépendamment de Graisse de la police. Certaines polices associent plusieurs valeurs à un même dessin ; baissez la graisse ou choisissez une autre police si le gras semble inchangé.",
@@ -10827,9 +10810,7 @@
         },
         "TerminalSettingsPreview": {
           "a63953a48a": "Prévisualiser le thème {{value0}}",
-          "2c248fcc27": "Prévisualiser le thème",
-          "f8931d407d": "Afficher le séparateur de volets dans l'aperçu",
-          "50419052fe": "Séparateur de volets"
+          "2c248fcc27": "Prévisualiser le thème"
         },
         "TerminalThemeSections": {
           "d56af60e6f": "Choisissez le thème utilisé quand Orca est en mode clair.",
@@ -10848,12 +10829,7 @@
           "2318e07c68": "Mode de thème",
           "3d91303d0d": "Thème clair",
           "44a006ab99": "Thème sombre",
-          "match_dark_mode_theme_description": "Partage le thème de terminal sombre en mode clair.",
-          "5e0c24b5c8": "Contrôle la ligne de séparation entre volets en mode clair.",
-          "cbe56a0f79": "Contrôle la ligne de séparation entre volets en mode sombre.",
-          "match_dark_mode_description": "Partage le thème de terminal sombre et la couleur de séparateur en mode clair.",
-          "43afde3df7": "Couleur du séparateur en mode clair",
-          "3a05b51211": "Couleur du séparateur en mode sombre"
+          "match_dark_mode_theme_description": "Partage le thème de terminal sombre en mode clair."
         },
         "TerminalWindowSection": {
           "1705318506": "Couleur ANSI magenta",
@@ -12721,15 +12697,7 @@
             "e4d3288a81": "Thème clair",
             "3fdccf0277": "Marge verticale",
             "651c993c32": "Famille de polices",
-            "64f6b4fdf6": "Le focus suit la souris",
-            "781f49d942": "diviseur",
-            "77d9f9cd55": "Contrôle la ligne de séparation entre volets en mode clair.",
-            "9c32726f47": "Contrôle la ligne de séparation entre volets en mode sombre.",
-            "f637a7dee9": "épaisseur",
-            "e58d4040d0": "Épaisseur de la ligne de séparation des volets.",
-            "9ae234eae2": "Épaisseur du séparateur",
-            "88f3d1cec0": "Couleur du séparateur en mode sombre",
-            "18a9f63aff": "Couleur du séparateur en mode clair"
+            "64f6b4fdf6": "Le focus suit la souris"
           },
           "windows": {
             "search": {
@@ -15196,8 +15164,7 @@
             "741ff8a0d2": "Pusher & créer {{value0}}"
           },
           "FileExplorer": {
-            "79b1537dd3": "Sélectionnez un espace de travail pour parcourir les fichiers",
-            "2f4483d6c4": "Aucun fichier ne correspond à ce filtre"
+            "79b1537dd3": "Sélectionnez un espace de travail pour parcourir les fichiers"
           },
           "FileExplorerBackgroundMenu": {
             "3b5e2dcb8d": "Nouveau dossier",
@@ -15240,8 +15207,7 @@
             "31b4c3195d": "Plus d'actions de l'explorateur",
             "d95e30fe28": "Actualiser l'explorateur",
             "6026b16950": "Tout réduire",
-            "openInApp": "Ouvrir dans {{app}}",
-            "c1f3f3ec70": "Rechercher dans le contenu des fichiers"
+            "openInApp": "Ouvrir dans {{app}}"
           },
           "FileExplorerTreeStatus": {
             "ce03835e1f": "Aucun fichier dans cet espace de travail",
@@ -16738,29 +16704,9 @@
             "workspaceHostUnresolved": "L'hôte de l'espace de travail n'a pas pu être résolu. Actualisez l'espace de travail et réessayez.",
             "branchDiscoveryFailed": "Échec de la détection des branches."
           },
-          "Search": {
-            "1abfb25a66": "Saisissez pour rechercher dans les fichiers",
-            "d56d140747": "Appuyez sur Entrée pour rechercher",
-            "98c8435e36": "Sélectionnez un espace de travail pour rechercher",
-            "dcc294f28d": "(résultats tronqués)",
-            "resultsInFiles": "{{results}} dans {{files}}",
-            "resultCount_one": "{{count}} résultat",
-            "resultCount_other": "{{count}} résultats",
-            "resultCount_many": "{{count}} résultats",
-            "fileCount_one": "{{count}} fichier",
-            "fileCount_other": "{{count}} fichiers",
-            "fileCount_many": "{{count}} fichiers"
-          },
-          "FileExplorerNameFilter": {
-            "26fb73c6e3": "Rechercher des fichiers",
-            "4d5a6b2a49": "Effacer le filtre de fichiers",
-            "7a9fb1e6aa": "Contenu"
-          },
-          "FileExplorerViewSwitch": {
-            "c4e9a2b713": "Noms",
-            "b3c8f1a902": "Filtrer les fichiers par nom",
-            "f8a2c4d1e0": "Mode de recherche de l'explorateur"
-          }
+          "Search": {},
+          "FileExplorerNameFilter": {},
+          "FileExplorerViewSwitch": {}
         }
       },
       "repo": {
@@ -16954,8 +16900,7 @@
           "16a9f0446a": "Aucun réglage Ghostty à importer",
           "ad19e5c916": "Importation…",
           "906c4373fe": "paramètres",
-          "moreTerminalOptions": "Plus d'options du terminal, dont la police, le curseur et la palette, dans <settings>Paramètres → Terminal</settings>",
-          "8ca01945f2": "Séparateurs"
+          "moreTerminalOptions": "Plus d'options du terminal, dont la police, le curseur et la palette, dans <settings>Paramètres → Terminal</settings>"
         },
         "use": {
           "onboarding": {
@@ -22952,8 +22897,7 @@
         "allow": "Autoriser",
         "notNow": "Pas maintenant",
         "serverTitle": "Autoriser les agents de {{server}} à écrire aux bots d’ici ?",
-        "serverTitlePills": "Autoriser les agents de <server>{{server}}</server> à écrire aux bots d’ici ?",
-        "titlePills": "<from>{{from}}</from> veut envoyer un message à <to>{{to}}</to> sur cet ordinateur"
+        "serverTitlePills": "Autoriser les agents de <server>{{server}}</server> à écrire aux bots d’ici ?"
       },
       "clientAsk": {
         "declined": "Refusé",
@@ -25926,10 +25870,7 @@
       "scopeExplanation": "Le sélecteur de dossiers change l’affichage, pas les fichiers extraits. La racine du dépôt inclut les fichiers extraits à la racine et dans les dossiers parents.",
       "folderLoadError": "Impossible de charger ce dossier :",
       "emptyFolder": "Aucun fichier dans ce dossier",
-      "combinedSearchExplanation": "La recherche porte sur les fichiers présents sur le disque.",
-      "searchScope": "Portée : fichiers de l’espace de travail",
-      "searchExplanation": "Noms filtre le dossier affiché. Contenu recherche dans tout l’espace de travail. Les fichiers exclus de l’extraction partielle ne sont pas recherchés.",
-      "findInFolder": "Rechercher dans {{path}}"
+      "combinedSearchExplanation": "La recherche porte sur les fichiers présents sur le disque."
     },
     "trashFailed": {
       "titleRecycleBin": "Impossible de déplacer « {{name}} » vers la Corbeille. Le supprimer définitivement ?",
@@ -26436,8 +26377,7 @@
     "excludePatternTooLong": "Le motif d’exclusion est trop long",
     "textTooLong": "Le texte recherché est trop long",
     "unavailable": "Indisponible ici",
-    "textTimedOut": "Délai de recherche dépassé",
-    "noResults": "Aucun résultat. Essayez une autre recherche ou ajustez vos filtres."
+    "textTimedOut": "Délai de recherche dépassé"
   },
   "resourceManager": {
     "pty": {
@@ -26849,8 +26789,7 @@
         "running": "en attente",
         "cancelled": "annulés",
         "passing": "réussis"
-      },
-      "open": "Ouvrir le lien"
+      }
     },
     "attachments": {
       "updateRuntime": "Mettez à jour le runtime distant pour modifier les liens de l'espace de travail",
@@ -29662,8 +29601,7 @@
         "label": "Filtrer par personne",
         "you": "Vous",
         "everyone": "Tout le monde"
-      },
-      "new": "Nouveau chat"
+      }
     },
     "needs": {
       "access": "{{person}} a demandé l’accès",
@@ -29683,8 +29621,7 @@
       "whereItRuns": "{{need}} · ouvrez-le là où il s’exécute",
       "pairedAsk": "{{from}} veut envoyer un message à {{name}}",
       "pairedAskThisServer": "ce serveur",
-      "pairedServerAccess": "Autoriser les agents de {{server}} à écrire aux bots d’ici ?",
-      "pairedAskDetail": "Autorisation · Envoyer un message à {{name}}"
+      "pairedServerAccess": "Autoriser les agents de {{server}} à écrire aux bots d’ici ?"
     },
     "panel": {
       "idle": "Inactif",
@@ -31487,17 +31424,7 @@
       "allYourLinks": "Tous vos liens",
       "alreadyUpToDate": "Le lien est déjà à jour"
     },
-    "pairedServers": {
-      "add": "Ajouter un serveur appairé",
-      "allAdded": "Tous les serveurs appairés sont ajoutés",
-      "heading": "Serveurs appairés",
-      "info": "À propos des serveurs appairés",
-      "none": "Aucun serveur appairé",
-      "remove": "Retirer",
-      "search": "Rechercher des serveurs appairés",
-      "tooltip": "Les bots et les agents de ces serveurs peuvent solliciter {{name}} sans vous demander à chaque fois.",
-      "removeServer": "Retirer {{server}}"
-    }
+    "pairedServers": {}
   },
   "plugins": {
     "blockedByTeam": "Bloqué par votre équipe.",
