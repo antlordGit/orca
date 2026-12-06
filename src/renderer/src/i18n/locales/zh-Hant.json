@@ -2794,7 +2794,8 @@
           "codebuddy_label": "CodeBuddy",
           "qoder_cn_label": "Qoder CLI China",
           "jcode_label": "Jcode",
-          "minimax_code_label": "MiniMax Code"
+          "minimax_code_label": "MiniMax Code",
+          "codearts_label": "CodeArts"
         },
         "skill": {
           "cli": {
@@ -9120,7 +9121,23 @@
           "codexSessionSourceInfo": "關於匯入 Codex 對話",
           "codexSessionSourceTooltip": "在帳號之間共用歷史記錄時，Orca 會將此 Codex 主目錄中的對話複製到 ~/.codex，讓 /resume 列出它們。對話複製後在此資料夾中新增的內容不會出現在副本中。",
           "noAgentsDetected": "未偵測到代理程式。若已安裝代理程式，可能是偵測作業逾時。",
-          "9f30095d49": "代理程式權限"
+          "9f30095d49": "代理程式權限",
+          "shortcutNameRequired": "請輸入快捷名稱。",
+          "shortcutContentRequired": "請輸入提示詞內容。",
+          "shortcutNameDuplicate": "此代理程式的快捷名稱不能重複。",
+          "promptShortcuts": "提示詞快捷",
+          "promptShortcutsDescription": "儲存可從該代理程式的原生聊天輸入框傳送的提示詞。",
+          "addPromptShortcut": "新增快捷",
+          "noPromptShortcuts": "尚未儲存提示詞快捷。",
+          "shortcutEnabled": "已啟用",
+          "shortcutDisabled": "已停用",
+          "shortcutAvailabilityLabel": "{{name}} 快捷狀態",
+          "shortcutEditLabel": "編輯 {{name}}",
+          "shortcutRemoveLabel": "移除 {{name}}",
+          "shortcutNamePlaceholder": "快捷名稱",
+          "shortcutContentPlaceholder": "提示詞內容",
+          "shortcutCancel": "取消",
+          "shortcutSave": "儲存"
         },
         "AppIconSelector": {
           "d5a112dc9b": "下一個圖示",
@@ -15100,6 +15117,10 @@
           "shownPluginCount_one": "顯示 {{count}} 個符合的外掛，包括此外掛",
           "shownPluginCount_other": "顯示 {{count}} 個符合的外掛，包括此外掛",
           "samePublisher": "更多列為 {{value0}} 的外掛"
+        },
+        "agent-tab-rename-slash-command-copy": {
+          "title": "用標籤頁改名代理工作階段",
+          "description": "手動重新命名標籤頁後，在該標籤頁輸入 `/rename <標題>` 並按 Enter，代理程式就會沿用新名稱。沒有該命令的代理程式會把它當作一般提示詞傳送。"
         }
       },
       "right": {
@@ -21504,7 +21525,9 @@
         "loadingBotChats": "正在載入 {{name}} 的聊天…",
         "noMatchingChats": "沒有符合的聊天",
         "noOtherChats": "沒有其他聊天",
-        "retryChats": "重試"
+        "retryChats": "重試",
+        "promptShortcuts": "提示詞快捷",
+        "movePromptShortcuts": "移動提示詞快捷"
       },
       "tool": {
         "exitCode": "結束碼 {{value0}}",

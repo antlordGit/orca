@@ -8398,7 +8398,23 @@
           "remoteDetectionFailed": "无法检测已安装的代理，请检查主机连接后重试",
           "retryDetection": "重试",
           "noAgentsDetected": "未检测到任何代理，如果已安装代理，检测可能已超时",
-          "9f30095d49": "智能体权限"
+          "9f30095d49": "智能体权限",
+          "shortcutNameRequired": "请输入快捷名称。",
+          "shortcutContentRequired": "请输入提示词内容。",
+          "shortcutNameDuplicate": "此代理的快捷名称不能重复。",
+          "promptShortcuts": "提示词快捷",
+          "promptShortcutsDescription": "保存可从该代理的原生聊天输入框发送的提示词。",
+          "addPromptShortcut": "添加快捷",
+          "noPromptShortcuts": "尚未保存提示词快捷。",
+          "shortcutEnabled": "已启用",
+          "shortcutDisabled": "已禁用",
+          "shortcutAvailabilityLabel": "{{name}} 快捷状态",
+          "shortcutEditLabel": "编辑 {{name}}",
+          "shortcutRemoveLabel": "移除 {{name}}",
+          "shortcutNamePlaceholder": "快捷名称",
+          "shortcutContentPlaceholder": "提示词内容",
+          "shortcutCancel": "取消",
+          "shortcutSave": "保存"
         },
         "AppIconSelector": {
           "d5a112dc9b": "下一个图标",
@@ -14486,6 +14502,10 @@
           "staleUsage": "上次已知用量 — 最近一次刷新失败：{{reason}}",
           "usageLabel": "用量",
           "noAllowance": "Copilot 报告此账户没有 AI 额度"
+        },
+        "agent-tab-rename-slash-command-copy": {
+          "title": "用标签页改名代理会话",
+          "description": "手动重命名标签页后，在该标签页输入 `/rename <标题>` 并回车，代理就会沿用新名称。没有该命令的代理会把它当作普通提示词发送。"
         }
       },
       "right": {
@@ -20704,7 +20724,9 @@
         "sessionAttachmentsFailed": "{{agent}} 聊天无法打开，请在聊天中点击重试，然后重新附加文件",
         "sessionAttachmentsStarting": "{{agent}} 聊天仍在打开中，请等待其打开后再重新附加文件",
         "moreControls": "更多聊天控件",
-        "exitPlanMode": "退出计划模式"
+        "exitPlanMode": "退出计划模式",
+        "promptShortcuts": "提示词快捷",
+        "movePromptShortcuts": "移动提示词快捷"
       },
       "tool": {
         "result": "结果",
