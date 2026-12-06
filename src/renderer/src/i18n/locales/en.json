@@ -3098,7 +3098,6 @@
           "706b0fe68b": "GitHub Copilot",
           "0baad2d5d2": "Grok",
           "760bc6883d": "Codex",
-          "codebuddy": "CodeBuddy",
           "a5fc0cb622": "OpenClaude",
           "bf53f09bf8": "Claude Agent Teams",
           "0708ed89f1": "Claude",
@@ -3112,12 +3111,11 @@
           "d443a47995": "Prime Agent",
           "mimo_code_label": "MiMo Code",
           "opencode2_label": "OpenCode 2",
-          "codebuddy_label": "CodeBuddy",
           "qoder_cn_label": "Qoder CLI China",
           "jcode_label": "Jcode",
-          "codearts": "CodeArts",
           "codearts_label": "CodeArts",
-          "reasonix_label": "Reasonix"
+          "reasonix_label": "Reasonix",
+          "codebuddy_label": "CodeBuddy"
         },
         "skill": {
           "cli": {
@@ -5816,7 +5814,6 @@
         },
         "pane": {
           "CloseTerminalDialog": {
-            "ebd2fa844d": "Close",
             "1d1a7a9c1f": "Cancel",
             "stop_agent_title": "Stop this agent?"
           },
@@ -9624,7 +9621,23 @@
           "codexSessionSourceInfo": "About importing Codex conversations",
           "codexSessionSourceTooltip": "While history is shared across accounts, Orca copies this Codex home's conversations into ~/.codex so /resume lists them. Turns added in this folder after a conversation is copied don't reach the copy.",
           "noAgentsDetected": "No agents detected. If one is installed, the probe may have timed out.",
-          "9f30095d49": "Agent permissions"
+          "9f30095d49": "Agent permissions",
+          "shortcutNameRequired": "Enter a shortcut name.",
+          "shortcutContentRequired": "Enter prompt content.",
+          "shortcutNameDuplicate": "Shortcut names must be unique for this agent.",
+          "promptShortcuts": "Prompt shortcuts",
+          "promptShortcutsDescription": "Save prompts you can send from this agent’s Native Chat composer.",
+          "addPromptShortcut": "Add shortcut",
+          "noPromptShortcuts": "No prompt shortcuts saved.",
+          "shortcutEnabled": "Enabled",
+          "shortcutDisabled": "Disabled",
+          "shortcutAvailabilityLabel": "{{name}} shortcut availability",
+          "shortcutEditLabel": "Edit {{name}}",
+          "shortcutRemoveLabel": "Remove {{name}}",
+          "shortcutNamePlaceholder": "Shortcut name",
+          "shortcutContentPlaceholder": "Prompt content",
+          "shortcutCancel": "Cancel",
+          "shortcutSave": "Save"
         },
         "AppIconSelector": {
           "d5a112dc9b": "Next icon",
@@ -15753,6 +15766,10 @@
           "staleUsage": "Last known usage — the latest refresh failed: {{reason}}",
           "usageLabel": "Usage",
           "noAllowance": "Copilot reported no AI credit allowance for this account."
+        },
+        "agent-tab-rename-slash-command-copy": {
+          "title": "Rename the agent session with the tab",
+          "description": "After a manual tab rename, type `/rename <title>` and Enter into the tab so the agent keeps the same name. Agents without that command receive it as prompt text."
         }
       },
       "right": {
@@ -22343,7 +22360,9 @@
         "permissionAppliesNextMessage": "{{saved}} applies to your next message; currently using {{active}}",
         "modelAndEffort": "Model and effort",
         "modelsLoading": "Loading models…",
-        "signInForModels": "Sign in to see the models you can use."
+        "signInForModels": "Sign in to see the models you can use.",
+        "promptShortcuts": "Prompt shortcuts",
+        "movePromptShortcuts": "Move prompt shortcuts"
       },
       "tool": {
         "exitCode": "exit {{value0}}",
@@ -26010,7 +26029,6 @@
       "truncated": "Some results or matching text were limited. Narrow your search for more precise results.",
       "enableFailed": "Could not enable search. Try again.",
       "enable": "Enable",
-      "notNow": "Not now",
       "retry": "Try again",
       "scopeUnknown": "This computer does not have this workspace or project. Switch the scope to All to search everything on it.",
       "sortSessionsAriaLabel": "Sort sessions: {{value0}}",

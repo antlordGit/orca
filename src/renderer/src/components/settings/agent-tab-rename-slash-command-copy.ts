@@ -1,21 +1,16 @@
 import { translate } from '@/i18n/i18n'
 import { searchKeywords } from './search/settings-search-keywords'
 
-const AGENT_TAB_RENAME_SLASH_COMMAND_TITLE_KEY =
-  'auto.components.settings.agent-tab-rename-slash-command-copy.title'
-const AGENT_TAB_RENAME_SLASH_COMMAND_DESCRIPTION_KEY =
-  'auto.components.settings.agent-tab-rename-slash-command-copy.description'
-
 export function getAgentTabRenameSlashCommandTitle(): string {
   return translate(
-    AGENT_TAB_RENAME_SLASH_COMMAND_TITLE_KEY,
+    'auto.components.settings.agent-tab-rename-slash-command-copy.title',
     'Rename the agent session with the tab'
   )
 }
 
 export function getAgentTabRenameSlashCommandDescription(): string {
   return translate(
-    AGENT_TAB_RENAME_SLASH_COMMAND_DESCRIPTION_KEY,
+    'auto.components.settings.agent-tab-rename-slash-command-copy.description',
     'After a manual tab rename, type `/rename <title>` and Enter into the tab so the agent keeps the same name. Agents without that command receive it as prompt text.'
   )
 }

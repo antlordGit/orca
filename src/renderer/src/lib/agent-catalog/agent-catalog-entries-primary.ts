@@ -40,7 +40,7 @@ export function primaryAgentCatalogEntries(): AgentCatalogEntry[] {
     },
     {
       id: 'codebuddy',
-      label: translate('auto.lib.agent.catalog.codebuddy', 'CodeBuddy'),
+      label: translate('auto.lib.agent.catalog.codebuddy_label', 'CodeBuddy'),
       cmd: 'codebuddy',
       iconUrl: codebuddyLogoUrl,
       faviconDomain: 'codebuddy.ai',
@@ -48,7 +48,7 @@ export function primaryAgentCatalogEntries(): AgentCatalogEntry[] {
     },
     {
       id: 'codearts',
-      label: translate('auto.lib.agent.catalog.codearts', 'CodeArts'),
+      label: translate('auto.lib.agent.catalog.codearts_label', 'CodeArts'),
       cmd: 'codearts',
       iconUrl: codeartsLogoUrl,
       homepageUrl: 'https://support.huaweicloud.com/'
