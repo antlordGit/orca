@@ -3,18 +3,19 @@ import { useAppStore } from '@/store'
 import { listEnabledAgentPromptShortcuts } from '../../../../shared/agent-prompt-shortcuts'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 import { Button } from '@/components/ui/button'
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { submitPromptToAgentPty } from '@/lib/agent-session/messaging/paste/agent-paste-draft'
 import type { PtyTransport } from './pty-transport/pty-transport-types'
 
 export function TerminalAgentPromptShortcuts({
   tabId,
   agent,
-  transport
+  getTransport
 }: {
   tabId: string
   agent: TuiAgent
-  transport: PtyTransport
+  /** The pane's PTY transport, read when a prompt is sent. */
+  getTransport: () => PtyTransport | undefined
 }): React.JSX.Element | null {
   const containerRef = useRef<HTMLDivElement>(null)
   const dragRef = useRef<{
@@ -25,10 +26,10 @@ export function TerminalAgentPromptShortcuts({
     top: number
   } | null>(null)
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null)
+  const t = useTranslate()
   const settings = useAppStore((state) => state.settings)
   const shortcuts = listEnabledAgentPromptShortcuts(settings?.agentPromptShortcuts, agent)
-  const ptyId = transport.getPtyId()
-  if (!ptyId || shortcuts.length === 0) {
+  if (shortcuts.length === 0) {
     return null
   }
   return (
@@ -41,12 +42,12 @@ export function TerminalAgentPromptShortcuts({
           : undefined
       }
       role="group"
-      aria-label={translate('components.native-chat.composer.promptShortcuts', 'Prompt shortcuts')}
+      aria-label={t('components.native-chat.composer.promptShortcuts', 'Prompt shortcuts')}
     >
       <button
         type="button"
         className="terminal-agent-prompt-shortcuts__drag-handle"
-        aria-label={translate(
+        aria-label={t(
           'components.native-chat.composer.movePromptShortcuts',
           'Move prompt shortcuts'
         )}
@@ -114,6 +115,10 @@ export function TerminalAgentPromptShortcuts({
           size="xs"
           title={shortcut.content}
           onClick={() => {
+            const ptyId = getTransport()?.getPtyId()
+            if (!ptyId) {
+              return
+            }
             void submitPromptToAgentPty({ tabId, ptyId, content: shortcut.content })
           }}
         >

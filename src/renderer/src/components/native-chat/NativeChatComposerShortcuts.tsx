@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import type { AgentPromptShortcut } from '../../../../shared/agent-prompt-shortcuts'
 
 export type NativeChatPromptShortcut = Pick<AgentPromptShortcut, 'id' | 'name' | 'content'>
@@ -30,10 +30,11 @@ export function NativeChatComposerShortcuts({
   onSelect
 }: NativeChatComposerShortcutsProps): React.JSX.Element | null {
   const [open, setOpen] = useState(false)
+  const t = useTranslate()
   if (shortcuts.length === 0) {
     return null
   }
-  const label = translate('components.native-chat.composer.promptShortcuts', 'Prompt shortcuts')
+  const label = t('components.native-chat.composer.promptShortcuts', 'Prompt shortcuts')
   return (
     <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
       <Tooltip>

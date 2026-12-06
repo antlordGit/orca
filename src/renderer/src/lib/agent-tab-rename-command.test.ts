@@ -1,10 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { codeartsRestartTiming, requestAgentTabRenameCommand } from './agent-tab-rename-command'
 
-const storeState = vi.hoisted(() => ({
+type StoreState = {
+  settings: { agentTabRenameSendsSlashCommand: boolean }
+  tabsByWorktree: Record<string, unknown[]>
+  paneForegroundAgentByPaneKey: Record<string, unknown>
+}
+
+const storeState = vi.hoisted<StoreState>(() => ({
   settings: { agentTabRenameSendsSlashCommand: true },
-  tabsByWorktree: {} as Record<string, unknown[]>,
-  paneForegroundAgentByPaneKey: {} as Record<string, unknown>
+  tabsByWorktree: {},
+  paneForegroundAgentByPaneKey: {}
 }))
 const LEAF = '3f2504e0-4f89-41d3-9a0c-0305e82c3301'
 
@@ -56,9 +62,9 @@ describe('requestAgentTabRenameCommand', () => {
     writeAccepted.mockClear()
     foregroundProcess.mockClear()
     foregroundProcess.mockResolvedValue('zsh')
-    ;(globalThis as { window?: unknown }).window = {
-      api: { pty: { getForegroundProcess: foregroundProcess } }
-    }
+    Object.assign(globalThis, {
+      window: { api: { pty: { getForegroundProcess: foregroundProcess } } }
+    })
     storeState.settings = { agentTabRenameSendsSlashCommand: true }
     storeState.tabsByWorktree = { 'wt-1': [tab()] }
     storeState.paneForegroundAgentByPaneKey = {}
@@ -104,16 +110,20 @@ describe('requestAgentTabRenameCommand', () => {
   })
 
   it('never types the resume command while the agent is still in the foreground', async () => {
-    foregroundCodearts()
-    foregroundProcess.mockResolvedValue('codearts')
+    // Why fake timers: the quit loop polls the foreground process, so the wall clock decides the outcome.
+    vi.useFakeTimers()
+    try {
+      foregroundCodearts()
+      foregroundProcess.mockResolvedValue('codearts')
 
-    requestAgentTabRenameCommand('tab-1', 'Build logs')
+      requestAgentTabRenameCommand('tab-1', 'Build logs')
 
-    await vi.waitFor(() => {
+      await vi.advanceTimersByTimeAsync(5_000)
       expect(typedText()).toContain('\x03')
-    })
-    await new Promise((resolve) => setTimeout(resolve, 80))
-    expect(typedText()).not.toContain('--resume')
+      expect(typedText()).not.toContain('--resume')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('stays silent once the foreground is back at the shell', () => {

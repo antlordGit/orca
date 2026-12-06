@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Check, Pencil, Plus, Trash2, X } from 'lucide-react'
 import type { AgentPromptShortcut } from '../../../../shared/agent-prompt-shortcuts'
 import { createNonSecureContextUuid as createBrowserUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
-import { translate } from '@/i18n/i18n'
+import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -18,6 +18,7 @@ export function AgentPromptShortcutManager({
   shortcuts: readonly AgentPromptShortcut[]
   onChange: (shortcuts: AgentPromptShortcut[]) => void
 }): React.JSX.Element {
+  const t = useTranslate()
   const [editing, setEditing] = useState<ShortcutDraft | null>(null)
   const [error, setError] = useState<string | null>(null)
   const normalizedName = (value: string): string => value.trim().toLocaleLowerCase()
@@ -33,19 +34,13 @@ export function AgentPromptShortcutManager({
     const content = editing.content.trimEnd()
     if (!name) {
       setError(
-        translate(
-          'auto.components.settings.AgentsPane.shortcutNameRequired',
-          'Enter a shortcut name.'
-        )
+        t('auto.components.settings.AgentsPane.shortcutNameRequired', 'Enter a shortcut name.')
       )
       return
     }
     if (!content.trim()) {
       setError(
-        translate(
-          'auto.components.settings.AgentsPane.shortcutContentRequired',
-          'Enter prompt content.'
-        )
+        t('auto.components.settings.AgentsPane.shortcutContentRequired', 'Enter prompt content.')
       )
       return
     }
@@ -55,7 +50,7 @@ export function AgentPromptShortcutManager({
       )
     ) {
       setError(
-        translate(
+        t(
           'auto.components.settings.AgentsPane.shortcutNameDuplicate',
           'Shortcut names must be unique for this agent.'
         )
@@ -81,10 +76,10 @@ export function AgentPromptShortcutManager({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-xs font-medium">
-            {translate('auto.components.settings.AgentsPane.promptShortcuts', 'Prompt shortcuts')}
+            {t('auto.components.settings.AgentsPane.promptShortcuts', 'Prompt shortcuts')}
           </div>
           <p className="mt-0.5 text-[11px] text-muted-foreground">
-            {translate(
+            {t(
               'auto.components.settings.AgentsPane.promptShortcutsDescription',
               'Save prompts you can send from this agent’s Native Chat composer.'
             )}
@@ -96,18 +91,17 @@ export function AgentPromptShortcutManager({
           size="xs"
           onClick={startAdd}
           disabled={editing !== null}
-          className="h-7 gap-1 text-xs"
+          className="h-7"
         >
-          <Plus className="size-3" />
-          {translate('auto.components.settings.AgentsPane.addPromptShortcut', 'Add shortcut')}
+          <span className="flex items-center gap-1">
+            <Plus className="size-3" />
+            {t('auto.components.settings.AgentsPane.addPromptShortcut', 'Add shortcut')}
+          </span>
         </Button>
       </div>
       {shortcuts.length === 0 && !editing ? (
         <p className="text-[11px] text-muted-foreground">
-          {translate(
-            'auto.components.settings.AgentsPane.noPromptShortcuts',
-            'No prompt shortcuts saved.'
-          )}
+          {t('auto.components.settings.AgentsPane.noPromptShortcuts', 'No prompt shortcuts saved.')}
         </p>
       ) : null}
       <div className="space-y-1.5">
@@ -133,7 +127,9 @@ export function AgentPromptShortcutManager({
                   <div className="flex items-center gap-2">
                     <span className="truncate text-xs font-medium">{shortcut.name}</span>
                     <SettingsBadge tone={shortcut.enabled ? 'accent' : 'muted'}>
-                      {shortcut.enabled ? 'Enabled' : 'Disabled'}
+                      {shortcut.enabled
+                        ? t('auto.components.settings.AgentsPane.shortcutEnabled', 'Enabled')
+                        : t('auto.components.settings.AgentsPane.shortcutDisabled', 'Disabled')}
                     </SettingsBadge>
                   </div>
                   <p className="mt-1 line-clamp-2 whitespace-pre-wrap text-[11px] text-muted-foreground">
@@ -149,18 +145,32 @@ export function AgentPromptShortcutManager({
                       )
                     )
                   }
-                  ariaLabel={`${shortcut.name} shortcut availability`}
+                  ariaLabel={t(
+                    'auto.components.settings.AgentsPane.shortcutAvailabilityLabel',
+                    '{{name}} shortcut availability',
+                    { name: shortcut.name }
+                  )}
                   size="sm"
                   options={[
-                    { value: 'enabled', label: 'Enabled' },
-                    { value: 'disabled', label: 'Disabled' }
+                    {
+                      value: 'enabled',
+                      label: t('auto.components.settings.AgentsPane.shortcutEnabled', 'Enabled')
+                    },
+                    {
+                      value: 'disabled',
+                      label: t('auto.components.settings.AgentsPane.shortcutDisabled', 'Disabled')
+                    }
                   ]}
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon-sm"
-                  aria-label={`Edit ${shortcut.name}`}
+                  aria-label={t(
+                    'auto.components.settings.AgentsPane.shortcutEditLabel',
+                    'Edit {{name}}',
+                    { name: shortcut.name }
+                  )}
                   onClick={() => {
                     setEditing({ ...shortcut })
                     setError(null)
@@ -171,12 +181,15 @@ export function AgentPromptShortcutManager({
                 </Button>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="ghost-muted-destructive"
                   size="icon-sm"
-                  aria-label={`Remove ${shortcut.name}`}
+                  aria-label={t(
+                    'auto.components.settings.AgentsPane.shortcutRemoveLabel',
+                    'Remove {{name}}',
+                    { name: shortcut.name }
+                  )}
                   onClick={() => onChange(shortcuts.filter((item) => item.id !== shortcut.id))}
                   disabled={editing !== null}
-                  className="text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 />
                 </Button>
@@ -213,6 +226,7 @@ function ShortcutDraftFields({
   onCancel: () => void
   onSave: () => void
 }): React.JSX.Element {
+  const t = useTranslate()
   return (
     <div className="space-y-2">
       <Input
@@ -228,10 +242,16 @@ function ShortcutDraftFields({
             onCancel()
           }
         }}
-        placeholder="Shortcut name"
-        aria-label="Shortcut name"
+        placeholder={t(
+          'auto.components.settings.AgentsPane.shortcutNamePlaceholder',
+          'Shortcut name'
+        )}
+        aria-label={t(
+          'auto.components.settings.AgentsPane.shortcutNamePlaceholder',
+          'Shortcut name'
+        )}
         aria-invalid={Boolean(error) || undefined}
-        className="h-7 text-xs"
+        className="h-7"
       />
       <Textarea
         value={draft.content}
@@ -241,32 +261,30 @@ function ShortcutDraftFields({
             onCancel()
           }
         }}
-        placeholder="Prompt content"
-        aria-label="Prompt content"
+        placeholder={t(
+          'auto.components.settings.AgentsPane.shortcutContentPlaceholder',
+          'Prompt content'
+        )}
+        aria-label={t(
+          'auto.components.settings.AgentsPane.shortcutContentPlaceholder',
+          'Prompt content'
+        )}
         aria-invalid={Boolean(error) || undefined}
-        className="min-h-20 text-xs"
+        className="min-h-20"
       />
       {error ? <p className="text-[11px] text-destructive">{error}</p> : null}
       <div className="flex justify-end gap-1.5">
-        <Button
-          type="button"
-          variant="ghost"
-          size="xs"
-          onClick={onCancel}
-          className="h-7 gap-1 text-xs"
-        >
-          <X className="size-3" />
-          Cancel
+        <Button type="button" variant="ghost" size="xs" onClick={onCancel} className="h-7">
+          <span className="flex items-center gap-1">
+            <X className="size-3" />
+            {t('auto.components.settings.AgentsPane.shortcutCancel', 'Cancel')}
+          </span>
         </Button>
-        <Button
-          type="button"
-          variant="secondary"
-          size="xs"
-          onClick={onSave}
-          className="h-7 gap-1 text-xs"
-        >
-          <Check className="size-3" />
-          Save
+        <Button type="button" variant="secondary" size="xs" onClick={onSave} className="h-7">
+          <span className="flex items-center gap-1">
+            <Check className="size-3" />
+            {t('auto.components.settings.AgentsPane.shortcutSave', 'Save')}
+          </span>
         </Button>
       </div>
     </div>

@@ -26,13 +26,14 @@ export function TerminalPaneAgentPromptShortcutPortals({
   ) {
     return null
   }
-  const transport = paneTransportsRef.current.get(activePane.id)
   const agent = tabAgentTypeByLeaf[activePane.leafId]
-  if (!transport || !agent || !isTuiAgent(agent)) {
+  if (!agent || !isTuiAgent(agent)) {
     return null
   }
+  // Why a getter: the transport map lives in a ref, so it is read when a prompt is sent.
+  const getTransport = () => paneTransportsRef.current.get(activePane.id)
   return createPortal(
-    <TerminalAgentPromptShortcuts tabId={tabId} agent={agent} transport={transport} />,
+    <TerminalAgentPromptShortcuts tabId={tabId} agent={agent} getTransport={getTransport} />,
     activePane.container,
     `terminal-agent-prompt-shortcuts-${activePane.id}`
   )

@@ -15,7 +15,9 @@ import {
 } from './secondary-scan-directive-pattern.mjs'
 
 const SOURCE_FILE_PATTERN = /\.(?:[cm]?[jt]sx?)$/
-const ROOT_CODE_QUALITY_IGNORED_PREFIXES = ['cloud/']
+// `newTool/` mirrors the branch's own changed files for re-applying them onto a fresh upstream
+// checkout, so it holds copies of code the gate already checks under `src/`.
+const ROOT_CODE_QUALITY_IGNORED_PREFIXES = ['cloud/', 'newTool/']
 const CASTING_RULE = 'typescript/consistent-type-assertions'
 const CASTING_DISABLE_PATTERN =
   /\/[/*]\s*(?:oxlint|eslint)-disable(?:-next-line|-line)?\s[^\n]*typescript\/consistent-type-assertions/

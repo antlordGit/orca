@@ -31,6 +31,11 @@ export function isAgentPromptShortcutComplete(shortcut: AgentPromptShortcut): bo
   return shortcut.name.trim().length > 0 && shortcut.content.trim().length > 0
 }
 
+/** Why a guard: persisted rows arrive as unknown, so they are narrowed before their fields are read. */
+function isShortcutRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
 function normalizeAgentPromptShortcutList(input: unknown): AgentPromptShortcut[] {
   if (!Array.isArray(input)) {
     return []
@@ -41,10 +46,10 @@ function normalizeAgentPromptShortcutList(input: unknown): AgentPromptShortcut[]
   const seenNames = new Set<string>()
 
   for (const item of input) {
-    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+    if (!isShortcutRecord(item)) {
       continue
     }
-    const record = item as Record<string, unknown>
+    const record = item
     const name = typeof record.name === 'string' ? record.name.trim() : ''
     const content = typeof record.content === 'string' ? record.content.trimEnd() : ''
     // Why: persisted rows must be usable; incomplete drafts never reach the composer.
