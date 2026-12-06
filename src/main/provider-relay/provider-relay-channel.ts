@@ -4,6 +4,7 @@ import type { ProviderRelayAckFlags } from './relayed-provider-cut-keys'
 import { ProviderRelayAckBatch } from './provider-relay-ack-batch'
 import { ProviderRelayCompletion } from './provider-relay-completion'
 import { ProviderRelayLinePieces } from './provider-relay-line-pieces'
+import { retryRelayAttach } from './provider-relay-attach-retry'
 import {
   captureProviderRelayInventory,
   retainProviderRelay,
@@ -181,19 +182,32 @@ export class ProviderRelayChannel {
     relayId: string,
     fromSeq: () => number,
     policy: () => ProviderRelayDetachPolicy,
-    current: () => boolean
+    /** Hand-off and transport: false gives up the attach and a removed relay's real exit. */
+    current: () => boolean,
+    /** A quit stops further dispatches but keeps a removed relay's real exit for the child. */
+    quitting?: () => boolean
   ): Promise<{ fromSeq: number; result: ProviderRelayAttachResult } | null> {
     const daemonPid = this.daemonPid
     await this.client.ensureConnected()
-    if (!current()) {
-      return null
-    }
-    if (this.daemonPid !== daemonPid) {
-      throw new Error('A different terminal host answered')
-    }
-    const cursor = fromSeq()
-    const result = await this.attach(relayId, cursor, policy())
-    return current() ? { fromSeq: cursor, result } : null
+    return retryRelayAttach({
+      current: () => current() && !quitting?.(),
+      sameHost: () => this.daemonPid === daemonPid,
+      fromSeq,
+      attach: (cursor) => this.attach(relayId, cursor, policy()),
+      tagged: () => this.linePieces.echoes(relayId),
+      removed: () => this.deliverStaleExit(relayId, current)
+    })
+  }
+
+  /** A superseded attach's dropped exit, once the newer attach finds the relay removed; as route()
+   *  does, a sink paused for hand-off (or on a newer transport) is not given it. */
+  private async deliverStaleExit(relayId: string, current: () => boolean): Promise<boolean> {
+    const exit = await this.linePieces.waitForStaleExit(relayId)
+    const sink = this.sinks.get(relayId)
+    void (exit && sink && this.completion.exit(relayId))
+    const deliver = exit && sink && !sink.paused?.() && current() ? { exit, sink } : null
+    deliver?.sink.exit(deliver.exit)
+    return deliver !== null
   }
 
   write(relayId: string, data: string): Promise<unknown> {
@@ -299,8 +313,9 @@ export class ProviderRelayChannel {
   }
 
   private route(event: ChannelEvent): void {
-    // A superseded attach's event: the current one replays its lines and is sent the exit again.
-    if (!this.linePieces.admit(event.sessionId, jsonProperty(event.payload, 'attachmentId'))) {
+    // A superseded attach's event: the current one replays its lines and is sent the exit again
+    // (or, once the relay is removed, finds it gone and gets the kept stale exit).
+    if (!this.linePieces.admit(event)) {
       return
     }
     const sink = this.sinks.get(event.sessionId)
