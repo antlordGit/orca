@@ -9,11 +9,15 @@ import type {
   NewTabAgentMenuModel
 } from '../agent/launch-menu/new-tab-agent-menu-model'
 import { botAgentChoices, readyBotDefaultAgent } from '../../../../shared/bots/bot-agent-choices'
+import { botInstalledAgents } from '../../../../shared/bots/bot-installed-agents'
 import { useWslHostDistro } from '@/components/wsl-host-mark/WslHostMark'
 
 export type BotAgentMenu = {
   model: NewTabAgentMenuModel
   choices: BotAgent[]
+  /** The agents the host has installed, in its own order: the ones its agent picker lists, each
+   *  with its own icon, the shape the tab bar's "+" menu has. */
+  installed: BotAgent[]
   /** The agent a new bot starts on among those it can start there without installing them first
    *  (`readyBotDefaultAgent`); while the menu loads, the host's default as known so far, so New bot
    *  doesn't open on another agent first. */
@@ -42,9 +46,23 @@ export function useBotAgentMenu(
     offerAgentSetup: true
   })
   const hostDefault = preferences.defaultTuiAgent
+  const installed = useMemo(() => {
+    if (model.state !== 'settled') {
+      return current ? [current] : []
+    }
+    return botInstalledAgents(
+      {
+        rows: model.rows,
+        defaultAgent: model.defaultTuiAgent,
+        disabledAgents: preferences.disabledTuiAgents ?? null
+      },
+      current
+    )
+  }, [model, preferences.disabledTuiAgents, current])
   return {
     model,
     choices: botAgentChoices(model, current, installedOnly),
+    installed,
     defaultAgent:
       model.state === 'settled'
         ? readyBotDefaultAgent(model, model.defaultTuiAgent)

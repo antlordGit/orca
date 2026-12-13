@@ -86,12 +86,13 @@ export function BotAgentSettings({ bot, update }: { bot: Bot; update: Update }):
         </div>
         <BotAgentLaunchPicker
           model={menu.model}
-          choices={menu.choices}
+          choices={menu.installed}
           value={{ agent: bot.agent, launch: bot.launch, permissionMode: bot.permissionMode }}
           worktreeId={worktreeId}
           defaultModelHint={defaultModelHint}
           withPermission={false}
           variant="switcher"
+          layout="agent-list"
           onChange={(setup) => void setAgentSetup(setup)}
         />
       </div>

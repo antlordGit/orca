@@ -202,6 +202,9 @@ type BotAgentLaunchPickerProps = {
   choices: readonly BotAgent[]
   value: BotAgentSetup
   variant?: AgentPickerRailVariant
+  /** `agent-list`: the agents as named rows with their models in a submenu, the shape the tab
+   *  bar's "+" menu has. The default shows an icon rail beside the models. */
+  layout?: 'rail' | 'agent-list'
   /** The bot's folder workspace, where agents such as OMP list their models; none before the bot exists. */
   worktreeId?: string
   defaultModelHint?: { model?: { id: string; label: string }; observeModel: (id: string) => void }
@@ -267,6 +270,7 @@ function BotAgentLaunchPickerInner({
   choices,
   value,
   variant,
+  layout,
   worktreeId,
   defaultModelHint,
   withPermission,
@@ -371,6 +375,7 @@ function BotAgentLaunchPickerInner({
       <AgentLaunchPicker
         model={model}
         variant={variant}
+        layout={layout}
         entries={entries}
         defaultModelLabel={hintedModel?.label}
         agent={inherit?.chosen ? (inherit.agent ?? null) : value.agent}

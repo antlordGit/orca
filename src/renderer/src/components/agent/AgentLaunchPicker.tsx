@@ -66,6 +66,7 @@ export const AgentLaunchPicker = memo(
     setupDisabled: disableSetup,
     selectAgentOnTab,
     variant,
+    layout,
     portalContainer,
     emptyLabel,
     cli,
@@ -104,6 +105,9 @@ export const AgentLaunchPicker = memo(
     /** Apply agent tabs directly and omit the launch surface footer. */
     selectAgentOnTab?: boolean
     variant?: AgentPickerRailVariant
+    /** `agent-list`: the agents as named rows with their models in a submenu, the shape the tab
+     *  bar's "+" menu has. The default shows an icon rail beside the models. */
+    layout?: 'rail' | 'agent-list'
     portalContainer?: HTMLElement | null
     emptyLabel?: string
     /** True when this launch is the terminal, so the closed field says "(CLI)". */
@@ -370,6 +374,7 @@ export const AgentLaunchPicker = memo(
                 disabled={disabled}
                 selectAgentOnTab={selectAgentOnTab}
                 variant={variant}
+                layout={layout}
                 initialQuery={initialQuery}
                 searchInputRef={setSearchInput}
                 defaultAgent={defaultAgent}

@@ -16,6 +16,7 @@ import {
   type AgentPickerRailVariant
 } from './AgentPickerAgentRail'
 import { AgentPickerChoiceRows, type AgentPickerChoice } from './agent-picker-search-rows'
+import { AgentPickerAgentListMenu } from './AgentPickerAgentListMenu'
 import { useRetiredAgentPickerDrafts } from './AgentLaunchPickerMenu'
 import {
   agentPickerOpeningAgent,
@@ -72,6 +73,9 @@ export type AgentLaunchPickerDropdownProps = {
   blankTerminal?: AgentPickerChoice
   /** Visual variant; `switcher` matches the in-chat switcher mock with a fixed whole-row list. */
   variant?: AgentPickerRailVariant
+  /** `agent-list`: the agents as named rows with their models in a submenu, the shape the tab
+   *  bar's "+" menu has. The default shows an icon rail beside the models. */
+  layout?: 'rail' | 'agent-list'
   /** True when mounted inside a popover instead of `DropdownMenuContent`, so fallback avoids menu items. */
   inPopover?: boolean
   effortDefault?: boolean
@@ -84,7 +88,15 @@ export type AgentLaunchPickerDropdownProps = {
 /** A form's agent dropdown: the agent rail beside the shared setup card, then where the agent opens. */
 export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps) {
   const t = useTranslate()
-  const { entries, agent, draftScope, onPaneChange, blankTerminal, variant = 'launch' } = props
+  const {
+    entries,
+    agent,
+    value,
+    draftScope,
+    onPaneChange,
+    blankTerminal,
+    variant = 'launch'
+  } = props
   const isSwitcher = variant === 'switcher'
   const leadingChoices = props.choices?.filter((choice) => choice.leading)
   const underChoices = props.choices?.filter((choice) => !choice.leading)
@@ -209,6 +221,27 @@ export function AgentLaunchPickerDropdown(props: AgentLaunchPickerDropdownProps)
   }
   const hasPermissions = entries.some((entry) => Boolean(entry.keptSetup?.permissions))
   const hasOpenAs = !props.selectAgentOnTab && entries.some((entry) => !entry.textGeneration)
+  // The agent list replaces the rail and the models pane: each agent on its own row, its models
+  // in the submenu beside it.
+  if (props.layout === 'agent-list') {
+    return (
+      <div data-agent-launch-picker="true">
+        <AgentPickerAgentListMenu
+          entries={entries}
+          agent={agent}
+          value={value?.agent === agent ? value : undefined}
+          onPick={(picked, next) => {
+            props.onPick(
+              picked,
+              next,
+              entries.find((entry) => entry.agent === picked)
+            )
+            props.onClose()
+          }}
+        />
+      </div>
+    )
+  }
   return (
     <div
       {...scrollReveal}
