@@ -1,4 +1,4 @@
-import { RateLimitServiceInactiveAccounts } from './service-inactive-accounts'
+import { RateLimitServiceCursorRefresh } from './service-cursor-refresh'
 import { providerDisabledUsageSnapshot } from './disabled-usage-snapshot'
 import { indexAccountUsageObservations } from '../../../shared/agent-usage/rate-limits/account-usage-observations'
 import {
@@ -17,7 +17,7 @@ import type {
   CodexRateLimitResetResult
 } from '../../../shared/agent-usage/rate-limits/rate-limit-types'
 
-export abstract class RateLimitServiceAccountRefresh extends RateLimitServiceInactiveAccounts {
+export abstract class RateLimitServiceAccountRefresh extends RateLimitServiceCursorRefresh {
   /** Unselected accounts on the selected login's home (System default, legacy accounts) reuse its reading. */
   protected claudeReadsByHome(): Map<string, Promise<ProviderRateLimits>> {
     const active = this.state.claude
@@ -137,8 +137,8 @@ export abstract class RateLimitServiceAccountRefresh extends RateLimitServiceIna
 
   refreshGrok = (): Promise<RateLimitState> =>
     this.refreshAndRead(this.fetchGrokOnly({ force: true }))
-  refreshCursor = (): Promise<RateLimitState> =>
-    this.refreshAndRead(this.fetchCursorOnly({ force: true }))
+  refreshKimi = (): Promise<RateLimitState> =>
+    this.refreshAndRead(this.fetchKimiOnly({ force: true, allowDisabled: true }))
   refreshCopilot = (): Promise<RateLimitState> =>
     this.refreshAndRead(this.fetchCopilotOnly({ force: true }))
   refreshOpenCodeGo = (): Promise<RateLimitState> =>

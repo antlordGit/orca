@@ -1,0 +1,13 @@
+{
+  "globalPaused": false,
+  "isSingle": false,
+  "isInitial": true,
+  "codebaseId": "1273964438214496256",
+  "codebaseBranchId": "1274254903048491008",
+  "taskId": "1274254903119794176",
+  "branch": "rebuild-from-upstream",
+  "isBaselineInitial": false,
+  "finishedCount": 0,
+  "taskStatus": "WAITING",
+  "taskProgress": "0"
+}
