@@ -10,6 +10,7 @@ import type { NativeChatStructuredComposerTransport } from './native-chat-struct
 import type { NativeChatStructuredComposerSend } from './use-native-chat-structured-composer-send'
 import type { NativeChatComposerImageAttachment } from '../../attachments/chips/native-chat-image-attachment'
 import type { NativeChatPromptShortcut } from '../../NativeChatComposerShortcuts'
+import { useNativeChatPromptShortcutSend } from './use-native-chat-prompt-shortcut-send'
 import { nativeChatImagesHoldSend } from '../../attachments/chips/native-chat-image-reattach'
 import {
   clearNativeChatComposerDraftIfUnchanged,
@@ -309,19 +310,12 @@ export function useNativeChatComposerSubmit(args: {
       )
     )
   /** Sends a saved prompt to the agent without touching the draft the user is writing. */
-  const sendPromptShortcut = useCallback(
-    (shortcut: NativeChatPromptShortcut): void => {
-      if (disabled) {
-        return
-      }
-      if (structuredTransport) {
-        void sendStructured(shortcut.content, [])
-        return
-      }
-      sendPty({ text: shortcut.content })
-    },
-    [disabled, sendPty, sendStructured, structuredTransport]
-  )
+  const sendPromptShortcut = useNativeChatPromptShortcutSend({
+    disabled,
+    sendStructured,
+    sendPty,
+    structuredTransport
+  })
 
   return { send, goalMode, messageDelivery, sendPromptShortcut }
 }
