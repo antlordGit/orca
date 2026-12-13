@@ -22,8 +22,10 @@ export type BotInstalledAgentFacts = {
  * the host no longer lists.
  *
  * The host's own list, never this computer's: a bot on a paired host keeps the agents it can run
- * there. Only agents with a native chat qualify (CodeArts, MiniMax Code and Claude Agent Teams
- * have none), since a bot is a native chat and could not run one.
+ * there. Only agents with a native chat qualify, since a bot is a native chat and could not run
+ * anything else: an agent the host lists as a CLI only (CodeArts, MiniMax Code and Claude Agent
+ * Teams have no native chat runtime) is left out, though the Settings › Agents page still lists it
+ * as installed.
  */
 export function botInstalledAgents(facts: BotInstalledAgentFacts, current?: BotAgent): BotAgent[] {
   const unavailable = new Set<TuiAgent>()
@@ -36,6 +38,10 @@ export function botInstalledAgents(facts: BotInstalledAgentFacts, current?: BotA
     }
     if (row.kind === 'chat' && row.setup) {
       // The row only offers to install the agent first; it is not installed there.
+      continue
+    }
+    if (row.kind === 'cli' && row.chat !== true) {
+      // A CLI the host runs, with no chat of its own: the bot's chats could not start it.
       continue
     }
     installed.add(row.agent)
